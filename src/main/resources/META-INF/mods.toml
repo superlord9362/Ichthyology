@@ -3,11 +3,11 @@ loaderVersion="${loader_version_range}"
 license="All Rights Reserved"
 [[mods]]
 modId="ichthyology"
-version="1.0.0"
+version="1.0.3"
 displayName="Ichthyology"
-credits="${mod_authors}"
+credits="superlord9362 (Code), Fuffles (Code), and Ralof (Art)"
 description='''
-${mod_description}
+Ichthyology is a vanilla styled fish mod aimed at revamping the waters of Minecraft!
 '''
 [[dependencies.ichthyology]]
     modId="forge"

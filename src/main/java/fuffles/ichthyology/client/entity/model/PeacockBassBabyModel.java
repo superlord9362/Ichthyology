@@ -3,7 +3,6 @@ package fuffles.ichthyology.client.entity.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import fuffles.ichthyology.common.entity.PeacockBassBaby;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,9 +12,10 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 
 @SuppressWarnings("unused")
-public class PeacockBassBabyModel extends EntityModel<PeacockBassBaby> {
+public class PeacockBassBabyModel<T extends Entity> extends EntityModel<T> {
 	private final ModelPart Body;
 	private final ModelPart Tail;
 	private final ModelPart Tail_f;
@@ -56,11 +56,8 @@ public class PeacockBassBabyModel extends EntityModel<PeacockBassBaby> {
 	}
 
 	@Override
-	public void setupAnim(PeacockBassBaby entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		float f = 0F + (-0.05F * Mth.sin(0.1F * ageInTicks));
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Body.zRot = f;
 		this.Body.xRot = headPitch * Mth.DEG_TO_RAD;
 		this.Body.yRot = (netHeadYaw * Mth.DEG_TO_RAD) + (-0.05F * Mth.sin(0.2F * ageInTicks));

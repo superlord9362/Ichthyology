@@ -23,13 +23,10 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
-import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class ModEntityLootProvider extends EntityLootSubProvider
 {
@@ -75,23 +72,18 @@ public class ModEntityLootProvider extends EntityLootSubProvider
 			LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.BONE_MEAL)).when(LootItemRandomChanceCondition.randomChance(0.05F))
 		));
 		this.addAdultAndBabyTables(ModEntityTypes.CATFISH, basicFish(ModItems.CATFISH), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(optionallyCookableItem(ModItems.CATFISH_BABY, ModItems.COOKED_CATFISH_BABY))));
-		this.add(ModEntityTypes.PEACOCK_BASS, LootTable.lootTable().withPool(
-			LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.PEACOCK_BASS_FILET).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F))).apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))).apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))
-		).withPool(
-			LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.BONE_MEAL)).when(LootItemRandomChanceCondition.randomChance(0.05F))
-		));
-		this.add(ModEntityTypes.PEACOCK_BASS_BABY, basicFish(ModItems.PEACOCK_BASS_BABY));
-		this.add(ModEntityTypes.GAR, LootTable.lootTable().withPool(
-			LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.GAR).apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F))).apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F))).apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))
-		).withPool(
-			LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.BONE_MEAL)).when(LootItemRandomChanceCondition.randomChance(0.05F))
-		));
-		this.add(ModEntityTypes.GAR_BABY, basicFish(ModItems.GAR_BABY));
+		this.addAdultAndBabyTables(ModEntityTypes.PEACOCK_BASS, basicFish(ModItems.PEACOCK_BASS_FILET, ModItems.COOKED_PEACOCK_BASS_FILET), basicFish(ModItems.PEACOCK_BASS_BABY));
+		this.addAdultAndBabyTables(ModEntityTypes.GAR, basicFish(ModItems.GAR, ModItems.COOKED_GAR), basicFish(ModItems.GAR_BABY));
+		this.addAdultAndBabyTables(ModEntityTypes.STURGEON, basicFish(ModItems.STURGEON_ROE), basicFish(ModItems.STURGEON_BABY));
 		this.add(ModEntityTypes.FIDDLER_CRAB, basicFish(Items.AIR));
-		this.add(ModEntityTypes.STURGEON, basicFish(ModItems.STURGEON_ROE));
-		this.add(ModEntityTypes.STURGEON_BABY, basicFish(ModItems.STURGEON_BABY));
 		this.add(ModEntityTypes.OLM, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(Items.AIR))));
 		this.add(ModEntityTypes.FLOWERHORN, basicFish(ModItems.FLOWERHORN));
+		this.add(ModEntityTypes.ANTARCTIC_SILVERFISH, basicFish(ModItems.ANTARCTIC_SILVERFISH));
+		this.add(ModEntityTypes.LANTERNFISH, basicFish(ModItems.LANTERNFISH));
+		this.add(ModEntityTypes.ANTARCTIC_JELLYFISH, LootTable.lootTable().withPool(
+				LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(Items.AIR))
+		));
+		this.addAdultAndBabyTables(ModEntityTypes.TOOTHFISH, basicFish(ModItems.TOOTHFISH_FILLET, ModItems.COOKED_TOOTHFISH_FILLET), basicFish(ModItems.TOOTHFISH_BABY));
 	}
 
 	private static LootPoolSingletonContainer.Builder<?> optionallyCookableItem(Item rawDrop, Item cookedDrop)

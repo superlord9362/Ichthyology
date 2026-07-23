@@ -39,9 +39,10 @@ public interface FishTyped
 
     default boolean applyFishTypeHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced)
     {
-        if (FishTyped.DESCRIPTOR_MAP.containsKey(this.getFishTypedEntityType()))
+        EntityType<?> type = this.getFishTypedEntityType();
+        if (type != null && FishTyped.DESCRIPTOR_MAP.containsKey(type))
         {
-            if (!FishTyped.DESCRIPTOR_MAP.get(this.getFishTypedEntityType()).right().applyDescription(stack, level, tooltipComponents, isAdvanced, DEFAULT_STYLE))
+            if (!FishTyped.DESCRIPTOR_MAP.get(type).right().applyDescription(stack, level, tooltipComponents, isAdvanced, DEFAULT_STYLE))
                 tooltipComponents.add(Component.translatable("entity.ichthyology.generic.variant").withStyle(DEFAULT_STYLE));
             return true;
         }

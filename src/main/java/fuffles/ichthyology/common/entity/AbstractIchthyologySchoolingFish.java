@@ -17,11 +17,11 @@ import net.minecraft.world.level.ServerLevelAccessor;
 public abstract class AbstractIchthyologySchoolingFish extends AbstractIchthyologyFish {
 	protected AbstractIchthyologySchoolingFish leader;
 	protected int schoolSize = 1;
-	
+
 	public AbstractIchthyologySchoolingFish(EntityType<? extends WaterAnimal> p_30341_, Level p_30342_) {
 		super(p_30341_, p_30342_);
 	}
-	
+
 	public int getMaxSpawnClusterSize() {
 		return this.getMaxSchoolSize();
 	}
@@ -85,6 +85,17 @@ public abstract class AbstractIchthyologySchoolingFish extends AbstractIchthyolo
 			this.getNavigation().moveTo(this.leader, 1.2D);
 		}
 
+	}
+
+	public void aiStep() {
+		if (!this.isInWater() && this.onGround() && this.verticalCollision) {
+			this.setDeltaMovement(this.getDeltaMovement().add((double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F), (double)0.4F, (double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F)));
+			this.setOnGround(false);
+			this.hasImpulse = true;
+			this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+		}
+
+		super.aiStep();
 	}
 
 	public void addFollowers(Stream<? extends AbstractIchthyologySchoolingFish> p_27534_) {

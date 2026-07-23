@@ -15,7 +15,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 @SuppressWarnings("unused")
-public class GarModel extends EntityModel<Gar> {
+public class GarModel<T extends Gar> extends EntityModel<T> {
 	private final ModelPart Body_1;
 	private final ModelPart Body2;
 	private final ModelPart Tail;
@@ -58,7 +58,7 @@ public class GarModel extends EntityModel<Gar> {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition Body_1 = partdefinition.addOrReplaceChild("Body_1", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, 0.0F, 0.0F, 5.0F, 5.0F, 8.0F, new CubeDeformation(0.002F)), PartPose.offset(0.0F, 19.0F, 3.0F));
+		PartDefinition Body_1 = partdefinition.addOrReplaceChild("Body_1", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, 0.0F, 0.0F, 5.0F, 5.0F, 8.0F, new CubeDeformation(0.002F)), PartPose.offset(0.0F, 19.0F, -8.0F));
 
 		PartDefinition Body2 = Body_1.addOrReplaceChild("Body2", CubeListBuilder.create().texOffs(26, 0).addBox(-2.5F, 0.0F, 0.0F, 5.0F, 5.0F, 8.0F, new CubeDeformation(0.001F)), PartPose.offset(0.0F, 0.0F, 8.0F));
 
@@ -100,9 +100,6 @@ public class GarModel extends EntityModel<Gar> {
 		float partialTick = ageInTicks - entity.tickCount;
 		float attackProgress = entity.getMeleeProgress(partialTick);
 		float f = 0F;
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Body_1.x = 1.25F * Mth.sin(0.05F * ageInTicks);
 		this.Body_1.zRot = f;
 		this.Body_1.xRot = headPitch * Mth.DEG_TO_RAD;

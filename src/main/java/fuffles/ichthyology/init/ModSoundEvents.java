@@ -57,6 +57,7 @@ public class ModSoundEvents
     public static final SoundEvent CARP_DEATH = registerVariable("entity.carp.death");
     public static final SoundEvent CARP_FLOP = registerVariable("entity.carp.flop");
     public static final SoundEvent CARP_HURT = registerVariable("entity.carp.hurt");
+    public static final SoundEvent CARP_CONVERT = registerVariable("entity.carp.convert");
 
     public static final SoundEvent DISCUS_DEATH = registerVariable("entity.discus.death");
     public static final SoundEvent DISCUS_FLOP = registerVariable("entity.discus.flop");
@@ -65,11 +66,24 @@ public class ModSoundEvents
     public static final SoundEvent PLECO_DEATH = registerVariable("entity.pleco.death");
     public static final SoundEvent PLECO_FLOP = registerVariable("entity.pleco.flop");
     public static final SoundEvent PLECO_HURT = registerVariable("entity.pleco.hurt");
+    public static final SoundEvent PLECO_EAT = registerVariable("entity.pleco.eat");
 
     public static final SoundEvent ARCHERFISH_DEATH = registerVariable("entity.archerfish.death");
     public static final SoundEvent ARCHERFISH_FLOP = registerVariable("entity.archerfish.flop");
     public static final SoundEvent ARCHERFISH_HURT = registerVariable("entity.archerfish.hurt");
     
+    public static final SoundEvent CRAYFISH_DEATH = registerVariable("entity.crayfish.death");
+    public static final SoundEvent CRAYFISH_HURT = registerVariable("entity.crayfish.hurt");
+    
+    public static final SoundEvent FIDDLER_CRAB_DEATH = registerVariable("entity.fiddler_crab.death");
+    public static final SoundEvent FIDDLER_CRAB_HURT = registerVariable("entity.fiddler_crab.hurt");
+    
+    public static final SoundEvent FLOWERHORN_DEATH = registerVariable("entity.flowerhorn.death");
+    public static final SoundEvent FLOWERHORN_FLOP = registerVariable("entity.flowerhorn.flop");
+    public static final SoundEvent FLOWERHORN_HURT = registerVariable("entity.flowerhorn.hurt");
+    
+    public static final SoundEvent OLM_DEATH = registerVariable("entity.olm.death");
+    public static final SoundEvent OLM_HURT = registerVariable("entity.olm.hurt");
 
     public static final SoundEvent MUDSKIPPER_DEATH = registerVariable("entity.mudskipper.death");
     public static final SoundEvent MUDSKIPPER_HURT = registerVariable("entity.mudskipper.hurt");
@@ -77,6 +91,38 @@ public class ModSoundEvents
     public static final SoundEvent CATFISH_DEATH = registerVariable("entity.catfish.death");
     public static final SoundEvent CATFISH_FLOP = registerVariable("entity.catfish.flop");
     public static final SoundEvent CATFISH_HURT = registerVariable("entity.catfish.hurt");
-    public static final SoundEvent CATFISH_EAT = SoundEvents.FROG_EAT;
+    public static final SoundEvent CATFISH_EAT = registerVariable("entity.catfish.eat");
     public static final SoundEvent CATFISH_LAY_EGGS = SoundEvents.SLIME_BLOCK_PLACE;
+    
+    public static final SoundEvent PEACOCK_BASS_DEATH = registerVariable("entity.peacock_bass.death");
+    public static final SoundEvent PEACOCK_BASS_FLOP = registerVariable("entity.peacock_bass.flop");
+    public static final SoundEvent PEACOCK_BASS_HURT = registerVariable("entity.peacock_bass.hurt");
+    public static final SoundEvent PEACOCK_BASS_EAT = registerVariable("entity.peacock_bass.eat");
+    public static final SoundEvent PEACOCK_BASS_LAY_EGGS = SoundEvents.SLIME_BLOCK_PLACE;
+
+    public static final SoundEvent GAR_DEATH = registerVariable("entity.gar.death");
+    public static final SoundEvent GAR_FLOP = registerVariable("entity.gar.flop");
+    public static final SoundEvent GAR_HURT = registerVariable("entity.gar.hurt");
+    public static final SoundEvent GAR_EAT = registerVariable("entity.gar.eat");
+    public static final SoundEvent GAR_LAY_EGGS = SoundEvents.SLIME_BLOCK_PLACE;
+
+    public static final SoundEvent STURGEON_DEATH = registerVariable("entity.sturgeon.death");
+    public static final SoundEvent STURGEON_FLOP = registerVariable("entity.sturgeon.flop");
+    public static final SoundEvent STURGEON_HURT = registerVariable("entity.sturgeon.hurt");
+    public static final SoundEvent STURGEON_EAT = registerVariable("entity.sturgeon.eat");
+    public static final SoundEvent STURGEON_LAY_EGGS = SoundEvents.SLIME_BLOCK_PLACE;
+    
+    public static final SoundEvent ANTARCTIC_SILVERFISH_DEATH = registerVariable("entity.antarctic_silverfish.death");
+    public static final SoundEvent ANTARCTIC_SILVERFISH_FLOP = registerVariable("entity.antarctic_silverfish.flop");
+    public static final SoundEvent ANTARCTIC_SILVERFISH_HURT = registerVariable("entity.antarctic_silverfish.hurt");
+    
+    public static final SoundEvent LANTERNFISH_DEATH = registerVariable("entity.lanternfish.death");
+    public static final SoundEvent LANTERNFISH_FLOP = registerVariable("entity.lanternfish.flop");
+    public static final SoundEvent LANTERNFISH_HURT = registerVariable("entity.lanternfish.hurt");
+
+    public static final SoundEvent TOOTHFISH_DEATH = registerVariable("entity.toothfish.death");
+    public static final SoundEvent TOOTHFISH_FLOP = registerVariable("entity.toothfish.flop");
+    public static final SoundEvent TOOTHFISH_HURT = registerVariable("entity.toothfish.hurt");
+    public static final SoundEvent TOOTHFISH_LAY_EGGS = SoundEvents.SLIME_BLOCK_PLACE;
+
 }

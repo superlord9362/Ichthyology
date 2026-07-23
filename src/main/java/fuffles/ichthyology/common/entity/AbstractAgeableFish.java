@@ -1,6 +1,5 @@
 package fuffles.ichthyology.common.entity;
 
-import fuffles.ichthyology.Ichthyology;
 import fuffles.ichthyology.mixin.common.advancement.SimpleCriterionTriggerAccessor;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -35,7 +34,6 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.Bucketable;
-import net.minecraft.world.entity.animal.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
@@ -77,7 +75,8 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
         return this.hasCustomBabyDrops() || super.shouldDropLoot();
     }
 
-    public static ResourceLocation lootTableLocation(EntityType<?> type, boolean forBaby)
+    @SuppressWarnings("deprecation")
+	public static ResourceLocation lootTableLocation(EntityType<?> type, boolean forBaby)
     {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         return new ResourceLocation(id.getNamespace(), "entities/" + id.getPath() + "/" + (forBaby ? "baby" : "adult"));
@@ -124,7 +123,7 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
     @Override
     public int getExperienceReward()
     {
-        return 1 + this.level().random.nextInt(3);
+        return 1 + this.level().getRandom().nextInt(3);
     }
 
     protected void handleAirSupply(int airSupply)
@@ -365,7 +364,7 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer)
     {
-        return !this.fromBucket() && !this.hasCustomName();
+        return !this.fromBucket() && !this.hasCustomName() && !this.isBaby();
     }
 
     @Override
@@ -480,7 +479,7 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
         if (this.isFood(itemstack))
         {
             int i = this.getAge();
-            if (!this.level().isClientSide && i == 0 && this.canFallInLove())
+            if (!this.level().isClientSide() && i == 0 && this.canFallInLove())
             {
                 this.usePlayerItem(player, hand, itemstack);
                 this.setInLove(player);
@@ -491,10 +490,10 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
             {
                 this.usePlayerItem(player, hand, itemstack);
                 this.ageUp(getSpeedUpSecondsWhenFeeding(-i), true);
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
             }
 
-            if (this.level().isClientSide)
+            if (this.level().isClientSide())
                 return InteractionResult.CONSUME;
         }
         return super.mobInteract(player, hand);
@@ -505,14 +504,16 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
         return true;
     }
 
-    @Override
+    @SuppressWarnings("deprecation")
+	@Override
     public void saveToBucketTag(ItemStack stack)
     {
         Bucketable.saveDefaultDataToBucketTag(this, stack);
         this.commonSaveToTag(stack.getOrCreateTag(), true);
     }
 
-    @Override
+    @SuppressWarnings("deprecation")
+	@Override
     public void loadFromBucketTag(CompoundTag tag)
     {
         Bucketable.loadDefaultDataFromBucketTag(this, tag);
@@ -580,7 +581,8 @@ public abstract class AbstractAgeableFish extends AgeableMob implements Bucketab
         }
     }
 
-    public static boolean checkSurfaceAgeableFishSpawnRules(EntityType<? extends AbstractAgeableFish> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random)
+    @SuppressWarnings("deprecation")
+	public static boolean checkSurfaceAgeableFishSpawnRules(EntityType<? extends AbstractAgeableFish> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random)
     {
         int max = level.getSeaLevel();
         int min = max - 13;

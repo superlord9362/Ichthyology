@@ -1,31 +1,7 @@
 package fuffles.ichthyology.init;
 
 import fuffles.ichthyology.Ichthyology;
-import fuffles.ichthyology.common.entity.AfricanCichlid;
-import fuffles.ichthyology.common.entity.Angelfish;
-import fuffles.ichthyology.common.entity.Archerfish;
-import fuffles.ichthyology.common.entity.ArcherfishSpit;
-import fuffles.ichthyology.common.entity.BlindCaveTetra;
-import fuffles.ichthyology.common.entity.Carp;
-import fuffles.ichthyology.common.entity.Catfish;
-import fuffles.ichthyology.common.entity.Crayfish;
-import fuffles.ichthyology.common.entity.Discus;
-import fuffles.ichthyology.common.entity.FiddlerCrab;
-import fuffles.ichthyology.common.entity.Flowerhorn;
-import fuffles.ichthyology.common.entity.Gar;
-import fuffles.ichthyology.common.entity.GarBaby;
-import fuffles.ichthyology.common.entity.Goldfish;
-import fuffles.ichthyology.common.entity.Mudskipper;
-import fuffles.ichthyology.common.entity.NeonTetra;
-import fuffles.ichthyology.common.entity.Olm;
-import fuffles.ichthyology.common.entity.PeacockBass;
-import fuffles.ichthyology.common.entity.PeacockBassBaby;
-import fuffles.ichthyology.common.entity.Perch;
-import fuffles.ichthyology.common.entity.Piranha;
-import fuffles.ichthyology.common.entity.Pleco;
-import fuffles.ichthyology.common.entity.Sturgeon;
-import fuffles.ichthyology.common.entity.SturgeonBaby;
-import fuffles.ichthyology.common.entity.Tilapia;
+import fuffles.ichthyology.common.entity.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -65,15 +41,17 @@ public class ModEntityTypes
 	public static final EntityType<Crayfish> CRAYFISH = registerFish("crayfish", Crayfish::new, 0.3F, 0.25F);
 	public static final EntityType<Catfish> CATFISH = registerFish("catfish", Catfish::new, 0.875F, 0.375F);
 	public static final EntityType<PeacockBass> PEACOCK_BASS = registerFish("peacock_bass", PeacockBass::new, 0.875F, 0.5625F);
-	public static final EntityType<PeacockBassBaby> PEACOCK_BASS_BABY = registerFish("peacock_bass_baby", PeacockBassBaby::new, 0.4F, 0.25F);
 	public static final EntityType<Gar> GAR = registerFish("gar", Gar::new, 0.875F, 0.3125F);
-	public static final EntityType<GarBaby> GAR_BABY = registerFish("gar_baby", GarBaby::new, 0.4F, 0.25F);
 	public static final EntityType<FiddlerCrab> FIDDLER_CRAB = registerFish("fiddler_crab", FiddlerCrab::new, 0.375F, 0.375F);
 	public static final EntityType<Sturgeon> STURGEON = registerFish("sturgeon", Sturgeon::new, 0.875F, 0.375F);
-	public static final EntityType<SturgeonBaby> STURGEON_BABY = registerFish("sturgeon_baby", SturgeonBaby::new, 0.4F, 0.25F);
-	public static final EntityType<Olm> OLM = registerFish("olm", Olm::new, 0.4F, 0.25F);
+	public static final EntityType<Olm> OLM = registerFish("olm", Olm::new, 0.875F, 0.375F);
 	public static final EntityType<Flowerhorn> FLOWERHORN = registerFish("flowerhorn", Flowerhorn::new, 0.4F, 0.5625F);
 
+	public static final EntityType<AntarcticSilverfish> ANTARCTIC_SILVERFISH = registerFish("antarctic_silverfish", AntarcticSilverfish::new, 0.4F, 0.25F);
+	public static final EntityType<Lanternfish> LANTERNFISH = registerFish("lanternfish", Lanternfish::new, 0.4F, 0.25F);
+	public static final EntityType<AntarcticJellyfish> ANTARCTIC_JELLYFISH = registerFish("antarctic_jellyfish", AntarcticJellyfish::new, 0.4F, 0.5625F);
+	public static final EntityType<Toothfish> TOOTHFISH = registerFish("toothfish", Toothfish::new, 1, 0.5F);
+	
 	public static final EntityType<ArcherfishSpit> ARCHERFISH_SPIT = registerSimple("archerfish_spit", EntityType.Builder.<ArcherfishSpit>of(ArcherfishSpit::new, MobCategory.MISC).sized(0.125F, 0.125F));
 	
 	public static final class Tags {
@@ -90,14 +68,15 @@ public class ModEntityTypes
 		public static final TagKey<EntityType<?>> MANGROVE_FISH = tag("mangrove_fish");
 		public static final TagKey<EntityType<?>> DRIPSTONE_FISH = tag("dripstone_fish");
 		public static final TagKey<EntityType<?>> DEEP_COLD_OCEAN_FISH = tag("deep_cold_ocean_fish");
+		public static final TagKey<EntityType<?>> DEFAULT_FISH = tag("default_fish");
 //		public static final TagKey<EntityType<?>> COLD_OCEAN_FISH = tag("cold_ocean_fish");
-//		public static final TagKey<EntityType<?>> FROZEN_OCEAN_FISH = tag("frozen_ocean_fish");
-//		public static final TagKey<EntityType<?>> WARM_OCEAN_FISH = tag("warm_ocean_fish");
+		public static final TagKey<EntityType<?>> FROZEN_OCEAN_FISH = tag("frozen_ocean_fish");
+		public static final TagKey<EntityType<?>> WARM_OCEAN_FISH = tag("warm_ocean_fish");
 //		public static final TagKey<EntityType<?>> LUKEWARM_OCEAN_FISH = tag("lukewarm_ocean_fish");
 //		public static final TagKey<EntityType<?>> DEEP_LUKEWARM_OCEAN_FISH = tag("deep_lukewarm_ocean_fish");
-//		public static final TagKey<EntityType<?>> OCEAN_FISH = tag("ocean_fish");
-//		public static final TagKey<EntityType<?>> DEEP_OCEAN_FISH = tag("deep_ocean_fish");
-//		public static final TagKey<EntityType<?>> DEEP_FROZEN_OCEAN_FISH = tag("deep_frozen_ocean_fish");
+		public static final TagKey<EntityType<?>> OCEAN_FISH = tag("ocean_fish");
+		public static final TagKey<EntityType<?>> DEEP_OCEAN_FISH = tag("deep_ocean_fish");
+		public static final TagKey<EntityType<?>> DEEP_FROZEN_OCEAN_FISH = tag("deep_frozen_ocean_fish");
 		
 		private static TagKey<EntityType<?>> tag(String path) {
 			return TagKey.create(Registries.ENTITY_TYPE, Ichthyology.id(path));

@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:deep_ocean"
+  ],
+  "features": "ichthyology:placed_droopy_sea_pen",
+  "step": "vegetal_decoration"
+}

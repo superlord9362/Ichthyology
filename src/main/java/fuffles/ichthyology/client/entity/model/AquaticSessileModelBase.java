@@ -1,0 +1,17 @@
+package fuffles.ichthyology.client.entity.model;
+
+import net.minecraft.client.model.Model;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+@OnlyIn(Dist.CLIENT)
+public abstract class AquaticSessileModelBase extends Model {
+
+	public AquaticSessileModelBase() {
+		super(RenderType::entityTranslucent);
+	}
+
+	public abstract void setupAnim(float p_170950_, float p_170951_, float p_170952_);
+
+}

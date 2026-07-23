@@ -3,13 +3,18 @@ package fuffles.ichthyology.common.entity;
 import java.util.List;
 import java.util.function.Predicate;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.mojang.datafixers.DataFixUtils;
 
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -44,7 +49,7 @@ public class Angelfish extends AbstractIchthyologySchoolingFish {
 		this.goalSelector.addGoal(5, new AngelfishFollowFlockLeaderGoal(this));
 		this.goalSelector.addGoal(0, new AngelfishHideInVegetationGoal((double)1.2F, 12, 1));
 	}
-	
+
 	public void aiStep() {
 		super.aiStep();
 		for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(2, 2, 2))) {
@@ -53,7 +58,25 @@ public class Angelfish extends AbstractIchthyologySchoolingFish {
 		}
 		if (this.level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2, 2, 2)) == null) this.setScared(false);
 	}
-	
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.ANGELFISH_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.ANGELFISH_HURT;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.ANGELFISH_FLOP;
+	}
+
+
 	@Override
 	protected void defineSynchedData() {
 		super.defineSynchedData();
@@ -130,7 +153,7 @@ public class Angelfish extends AbstractIchthyologySchoolingFish {
 	public ItemStack getBucketItemStack() {
 		return new ItemStack(ModItems.ANGELFISH_BUCKET);
 	}
-	
+
 	public class AngelfishHideInVegetationGoal extends MoveToBlockGoal {
 		@SuppressWarnings("unused")
 		private static final int WAIT_TICKS = 40;
@@ -163,7 +186,7 @@ public class Angelfish extends AbstractIchthyologySchoolingFish {
 
 			super.tick();
 		}
-		
+
 		public boolean canUse() {
 			return super.canUse() && Angelfish.this.isScared();
 		}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:frozen_ocean",
+  "features": "ichthyology:placed_rare_pencil_urchin",
+  "step": "vegetal_decoration"
+}

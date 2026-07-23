@@ -20,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.frog.Tadpole;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -60,7 +61,7 @@ public class FishRoeBlock extends Block implements SimpleWaterloggedBlock {
 	@SuppressWarnings("deprecation")
 	public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
 		if (pPlayer.getItemInHand(pHand).isEmpty()) {
-			pPlayer.setItemInHand(pHand, this.getCloneItemStack(pState, pHit, pLevel, pPos, pPlayer));
+			popResource(pLevel, pPos, new ItemStack(this.getCloneItemStack(pState, pHit, pLevel, pPos, pPlayer).getItem(), 1));
 			pLevel.setBlockAndUpdate(pPos, Blocks.WATER.defaultBlockState());
 			return InteractionResult.SUCCESS;
 		} else return super.use(pState, pLevel, pPos, pPlayer, pHand, pHit);

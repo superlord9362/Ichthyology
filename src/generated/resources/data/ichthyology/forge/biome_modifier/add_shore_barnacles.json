@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:mangrove_swamp",
+    "minecraft:stony_shore"
+  ],
+  "features": "ichthyology:placed_shore_barnacle",
+  "step": "surface_structures"
+}

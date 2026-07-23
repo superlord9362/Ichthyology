@@ -20,6 +20,7 @@ public class ModPotions {
 	public static void brewingRecipes() {
 		PotionBrewing.addMix(Potions.AWKWARD, ModItems.BLIND_CAVE_TETRA, BLINDNESS.get());
 		PotionBrewing.addMix(BLINDNESS.get(), Items.REDSTONE, BLINDNESS_LONG.get());
+		PotionBrewing.addMix(Potions.AWKWARD, ModItems.SHINY_SCALE, Potions.LUCK);
 	}
 	
 }

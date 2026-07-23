@@ -1,0 +1,11 @@
+{
+  "type": "ichthyology:dense_cluster",
+  "config": {
+    "state": {
+      "Name": "ichthyology:antarctic_sea_urchin",
+      "Properties": {
+        "waterlogged": "true"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ichthyology:cooked_toothfish_fillet_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_toothfish_fillet": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ichthyology:toothfish_fillet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_toothfish_fillet",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ichthyology:cooked_toothfish_fillet_from_smoking"
+    ]
+  },
+  "sends_telemetry_event": false
+}

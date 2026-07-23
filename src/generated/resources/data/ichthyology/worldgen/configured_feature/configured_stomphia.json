@@ -1,0 +1,11 @@
+{
+  "type": "ichthyology:anemones",
+  "config": {
+    "state": {
+      "Name": "ichthyology:stomphia",
+      "Properties": {
+        "stomphia": "1"
+      }
+    }
+  }
+}

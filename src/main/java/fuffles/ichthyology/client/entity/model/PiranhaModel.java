@@ -2,9 +2,9 @@ package fuffles.ichthyology.client.entity.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 
 import fuffles.ichthyology.common.entity.Piranha;
-import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,9 +14,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.HumanoidArm;
 
-public class PiranhaModel extends EntityModel<Piranha> implements ArmedModel {
+public class PiranhaModel extends EntityModel<Piranha> implements IHoldItemModel<Piranha> {
 	private final ModelPart Body;
 	private final ModelPart Head;
 	private final ModelPart Jaw;
@@ -81,17 +80,16 @@ public class PiranhaModel extends EntityModel<Piranha> implements ArmedModel {
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
 		Body.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
-	
-	public void translateToHand(HumanoidArm sideIn, PoseStack matrixStackIn) {
-		float f = sideIn == HumanoidArm.RIGHT ? 1.0F : -1.0F;
-		ModelPart modelrenderer = this.getArmForSide(sideIn);
-		modelrenderer.x += f;
-		modelrenderer.translateAndRotate(matrixStackIn);
-		modelrenderer.x -= f;
-		matrixStackIn.translate(0, 0.85, 0);
-	}
 
-	protected ModelPart getArmForSide(HumanoidArm side) {
-		return side == HumanoidArm.LEFT ? this.Head : this.Head;
+	@Override
+	public void translateHeldItem(PoseStack poseStack, Piranha entity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+		//-F: translate to body
+		poseStack.translate(this.Body.x / 16F, this.Body.y / 16F, this.Body.z / 16F);
+		poseStack.mulPose(Axis.XP.rotationDegrees(headPitch));
+		poseStack.mulPose(Axis.YP.rotationDegrees(netHeadYaw));
+		//-F: apply custom offset
+		poseStack.translate(0F, 2F / 16F, -0.225F);
+		poseStack.mulPose(Axis.YP.rotationDegrees(22.5F));
+		poseStack.mulPose(Axis.XP.rotationDegrees(90F));
 	}
 }

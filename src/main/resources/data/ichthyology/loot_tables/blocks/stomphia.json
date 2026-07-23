@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "ichthyology:stomphia",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stomphia": "2"
+                  }
+                }
+              ],
+              "count": 2.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "add": false,
+              "conditions": [
+                {
+                  "block": "ichthyology:stomphia",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "stomphia": "3"
+                  }
+                }
+              ],
+              "count": 3.0,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "ichthyology:stomphia"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

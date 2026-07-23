@@ -7,6 +7,7 @@ import fuffles.ichthyology.common.item.ChumBucketItem;
 import fuffles.ichthyology.common.item.CrabItem;
 import fuffles.ichthyology.common.item.FishTypedItem;
 import fuffles.ichthyology.common.item.ShinyScaleItem;
+import fuffles.ichthyology.common.item.TooltippedBlockItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -97,18 +98,17 @@ public class ModItems
 	public static final ForgeSpawnEggItem MUDSKIPPER_SPAWN_EGG = registerEgg("mudskipper", ModEntityTypes.MUDSKIPPER, 0x7E6C48, 0x61CDB0);
 	public static final ForgeSpawnEggItem CRAYFISH_SPAWN_EGG = registerEgg("crayfish", ModEntityTypes.CRAYFISH, 0xCB5111, 0x480103);
 	public static final ForgeSpawnEggItem CATFISH_SPAWN_EGG = registerEgg("catfish", ModEntityTypes.CATFISH, 0x4F5344, 0xC7BCB4);
-	//public static final ForgeSpawnEggItem CATFISH_BABY_SPAWN_EGG = registerEgg("catfish_baby", ModEntityTypes.CATFISH_BABY, 0x4F5344, 0x595C4B);
-	//public static final ForgeSpawnEggItem CATFISH2_SPAWN_EGG = registerEgg("catfish_redux", ModEntityTypes.CATFISH2, 0x4F5344, 0x595C4B);
 	public static final ForgeSpawnEggItem PEACOCK_BASS_SPAWN_EGG = registerEgg("peacock_bass", ModEntityTypes.PEACOCK_BASS, 0x837C1C, 0xD7AF00);
-	public static final ForgeSpawnEggItem PEACOCK_BASS_BABY_SPAWN_EGG = registerEgg("peacock_bass_baby", ModEntityTypes.PEACOCK_BASS_BABY, 0xA29822, 0x5C9541);
 	public static final ForgeSpawnEggItem GAR_SPAWN_EGG = registerEgg("gar", ModEntityTypes.GAR, 0x606A4E, 0xBCAF9A);
-	public static final ForgeSpawnEggItem GAR_BABY_SPAWN_EGG = registerEgg("gar_baby", ModEntityTypes.GAR_BABY, 0x878124, 0xBCAF9A);
 	public static final ForgeSpawnEggItem FIDDLER_CRAB_SPAWN_EGG = registerEgg("fiddler_crab", ModEntityTypes.FIDDLER_CRAB, 0x16A2C3, 0xAE4C27);
 	public static final ForgeSpawnEggItem STURGEON_SPAWN_EGG = registerEgg("sturgeon", ModEntityTypes.STURGEON, 0x555045, 0x91897C);
-	public static final ForgeSpawnEggItem STURGEON_BABY_SPAWN_EGG = registerEgg("sturgeon_baby", ModEntityTypes.STURGEON_BABY, 0x555045, 0xB4AEA7);
 	public static final ForgeSpawnEggItem OLM_SPAWN_EGG = registerEgg("olm", ModEntityTypes.OLM, 0xE6DBC0, 0xB55053);
 	public static final ForgeSpawnEggItem FLOWERHORN_SPAWN_EGG = registerEgg("flowerhorn", ModEntityTypes.FLOWERHORN, 0xE40009, 0xE1BFD7);
-
+	public static final ForgeSpawnEggItem ANTARCTIC_SILVERFISH_SPAWN_EGG = registerEgg("antarctic_silverfish", ModEntityTypes.ANTARCTIC_SILVERFISH, 0x836950, 0xC8CECD);
+	public static final ForgeSpawnEggItem LANTERNFISH_SPAWN_EGG = registerEgg("lanternfish", ModEntityTypes.LANTERNFISH, 0x372826, 0x324E80);
+	public static final ForgeSpawnEggItem ANTARCTIC_JELLYFISH_SPAWN_EGG = registerEgg("antarctic_jellyfish", ModEntityTypes.ANTARCTIC_JELLYFISH, 0x6FA5C2, 0xED9A3C);
+	public static final ForgeSpawnEggItem TOOTHFISH_SPAWN_EGG = registerEgg("toothfish", ModEntityTypes.TOOTHFISH, 0x75715D, 0xCACABC);
+	
 	public static final MobBucketItem BLIND_CAVE_TETRA_BUCKET = registerBucket("blind_cave_tetra", ModEntityTypes.BLIND_CAVE_TETRA);
 	public static final MobBucketItem GOLDFISH_BUCKET = registerBucket("goldfish", ModEntityTypes.GOLDFISH);
 	public static final MobBucketItem TILAPIA_BUCKET = registerBucket("tilapia", ModEntityTypes.TILAPIA);
@@ -124,13 +124,16 @@ public class ModItems
 	public static final MobBucketItem MUDSKIPPER_BUCKET = registerBucket("mudskipper", ModEntityTypes.MUDSKIPPER);
 	public static final MobBucketItem CRAYFISH_BUCKET = registerBucket("crayfish", ModEntityTypes.CRAYFISH);
 	public static final MobBucketItem CATFISH_BABY_BUCKET = registerBucket("catfish_baby", ModEntityTypes.CATFISH);
-	public static final MobBucketItem PEACOCK_BASS_BABY_BUCKET = registerBucket("peacock_bass_baby", ModEntityTypes.PEACOCK_BASS_BABY);
-	public static final MobBucketItem GAR_BABY_BUCKET = registerBucket("gar_baby", ModEntityTypes.GAR_BABY);
+	public static final MobBucketItem PEACOCK_BASS_BABY_BUCKET = registerBucket("peacock_bass_baby", ModEntityTypes.PEACOCK_BASS);
+	public static final MobBucketItem GAR_BABY_BUCKET = registerBucket("gar_baby", ModEntityTypes.GAR);
 	public static final MobBucketItem FIDDLER_CRAB_BUCKET = registerBucket("fiddler_crab", ModEntityTypes.FIDDLER_CRAB);
-	public static final MobBucketItem STURGEON_BABY_BUCKET = registerBucket("sturgeon_baby", ModEntityTypes.STURGEON_BABY);
+	public static final MobBucketItem STURGEON_BABY_BUCKET = registerBucket("sturgeon_baby", ModEntityTypes.STURGEON);
 	public static final MobBucketItem OLM_BUCKET = registerBucket("olm", ModEntityTypes.OLM);
 	public static final MobBucketItem FLOWERHORN_BUCKET = registerBucket("flowerhorn", ModEntityTypes.FLOWERHORN);
-
+	public static final MobBucketItem ANTARCTIC_SILVERFISH_BUCKET = registerBucket("antarctic_silverfish", ModEntityTypes.ANTARCTIC_SILVERFISH);
+	public static final MobBucketItem LANTERNFISH_BUCKET = registerBucket("lanternfish", ModEntityTypes.LANTERNFISH);
+	public static final MobBucketItem TOOTHFISH_BABY_BUCKET = registerBucket("toothfish_baby", ModEntityTypes.TOOTHFISH);
+	
 	public static final Item BLIND_CAVE_TETRA = ITEM_REGISTRY.register("blind_cave_tetra", new Item(new Item.Properties().food(rawSmallFish().build())));
 	public static final Item GOLDFISH = ITEM_REGISTRY.register("goldfish", new Item(new Item.Properties().food(rawSmallFish().build())));
 	public static final Item TILAPIA = ITEM_REGISTRY.register("tilapia", new Item(new Item.Properties().food(meat().nutrition(2).saturationMod(0.3F).build())));
@@ -163,6 +166,11 @@ public class ModItems
 	public static final Item COOKED_GAR = ITEM_REGISTRY.register("cooked_gar", new Item(new Item.Properties().food(cookedLargeFish().build())));
 	public static final Item STURGEON_BABY = ITEM_REGISTRY.register("sturgeon_baby", new Item(new Item.Properties().food(rawSmallFish().build())));
 	public static final Item FLOWERHORN = ITEM_REGISTRY.register("flowerhorn", new Item(new Item.Properties().food(rawMediumFish().build())));
+	public static final Item ANTARCTIC_SILVERFISH = ITEM_REGISTRY.register("antarctic_silverfish", new Item(new Item.Properties().food(rawSmallFish().build())));
+	public static final Item LANTERNFISH = ITEM_REGISTRY.register("lanternfish", new Item(new Item.Properties().food(rawSmallFish().build())));
+	public static final Item TOOTHFISH_BABY = ITEM_REGISTRY.register("toothfish_baby", new Item(new Item.Properties().food(rawSmallFish().build())));
+	public static final Item TOOTHFISH_FILLET = ITEM_REGISTRY.register("toothfish_fillet", new Item(new Item.Properties().food(rawLargeFish().build())));
+	public static final Item COOKED_TOOTHFISH_FILLET = ITEM_REGISTRY.register("cooked_toothfish_fillet", new Item(new Item.Properties().food(cookedLargeFish().build())));
 	@SuppressWarnings("deprecation")
 	public static final Item GROUND_FISH = ITEM_REGISTRY.register("ground_fish_meat", new Item(new Item.Properties().food(new FoodProperties.Builder().meat().nutrition(1).saturationMod(0.3F).effect(new MobEffectInstance(MobEffects.HUNGER, 200), 1).effect(new MobEffectInstance(MobEffects.CONFUSION), 1).build())));
 	public static final Item CHUM_BUCKET = ITEM_REGISTRY.register("chum_bucket", new ChumBucketItem(new Item.Properties().stacksTo(1)));
@@ -175,11 +183,29 @@ public class ModItems
 	@SuppressWarnings("deprecation")
 	public static final BlockItem GAR_ROE = ITEM_REGISTRY.register("gar_roe", new BlockItem(ModBlocks.GAR_ROE, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.5F).effect(new MobEffectInstance(MobEffects.POISON, 200), 1).build())));
 	public static final BlockItem STURGEON_ROE = registerRoe("sturgeon", ModBlocks.STURGEON_ROE);
+	public static final BlockItem TOOTHFISH_ROE = registerRoe("toothfish", ModBlocks.TOOTHFISH_ROE);
 	@SuppressWarnings("deprecation")
 	public static final Item CAVIAR = ITEM_REGISTRY.register("caviar", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationMod(0.6F).effect(new MobEffectInstance(MobEffects.REGENERATION, 200), 1).build())));
 	public static final BlockItem OLM_EGGS = ITEM_REGISTRY.register("olm_eggs", new BlockItem(ModBlocks.OLM_EGGS, new Item.Properties()));
 	public static final Item OLMLETTE = ITEM_REGISTRY.register("olmlette", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationMod(0.6F).build())));
 	public static final CrabItem FIDDLER_CRAB = ITEM_REGISTRY.register("fiddler_crab", new CrabItem(new Item.Properties().stacksTo(1)));
+	
+	public static final BlockItem DROOPY_SEA_PEN = ITEM_REGISTRY.register("droopy_sea_pen", new BlockItem(ModBlocks.DROOPY_SEA_PEN, new Item.Properties()));
+	public static final BlockItem ANTARCTIC_SEA_URCHIN = ITEM_REGISTRY.register("antarctic_sea_urchin", new BlockItem(ModBlocks.ANTARCTIC_SEA_URCHIN, new Item.Properties()));
+	public static final BlockItem PENCIL_URCHIN = ITEM_REGISTRY.register("pencil_urchin", new BlockItem(ModBlocks.PENCIL_URCHIN, new Item.Properties()));
+	public static final BlockItem LOLLIPOP_SPONGE = ITEM_REGISTRY.register("lollipop_sponge", new BlockItem(ModBlocks.LOLLIPOP_SPONGE, new Item.Properties()));
+	public static final BlockItem BOREAL_HORNY_SPONGE = ITEM_REGISTRY.register("boreal_horny_sponge", new BlockItem(ModBlocks.BOREAL_HORNY_SPONGE, new Item.Properties()));
+	public static final BlockItem ANTARCTIC_ANEMONE = ITEM_REGISTRY.register("antarctic_anemone", new BlockItem(ModBlocks.ANTARCTIC_ANEMONE, new Item.Properties()));
+	public static final BlockItem STOMPHIA = ITEM_REGISTRY.register("stomphia", new BlockItem(ModBlocks.STOMPHIA, new Item.Properties()));
+	public static final TooltippedBlockItem RED_ANTARCTIC_STARFISH_RED = ITEM_REGISTRY.register("red_antarctic_starfish_red", new TooltippedBlockItem(ModBlocks.RED_ANTARCTIC_STARFISH_RED, new Item.Properties()));
+	public static final TooltippedBlockItem RED_ANTARCTIC_STARFISH_ORANGE = ITEM_REGISTRY.register("red_antarctic_starfish_orange", new TooltippedBlockItem(ModBlocks.RED_ANTARCTIC_STARFISH_ORANGE, new Item.Properties()));
+	public static final TooltippedBlockItem RED_ANTARCTIC_STARFISH_PINK = ITEM_REGISTRY.register("red_antarctic_starfish_pink", new TooltippedBlockItem(ModBlocks.RED_ANTARCTIC_STARFISH_PINK, new Item.Properties()));
+	public static final TooltippedBlockItem RED_ANTARCTIC_STARFISH_PURPLE = ITEM_REGISTRY.register("red_antarctic_starfish_purple", new TooltippedBlockItem(ModBlocks.RED_ANTARCTIC_STARFISH_PURPLE, new Item.Properties()));
+	public static final BlockItem ANTARCTIC_BRITTLE_STAR = ITEM_REGISTRY.register("antarctic_brittle_star", new BlockItem(ModBlocks.ANTARCTIC_BRITTLE_STAR, new Item.Properties()));
+	public static final BlockItem SEA_WHIP = ITEM_REGISTRY.register("sea_whip", new BlockItem(ModBlocks.SEA_WHIP, new Item.Properties()));
+	public static final BlockItem GIANT_VOLCANO_SPONGE = ITEM_REGISTRY.register("giant_volcano_sponge", new BlockItem(ModBlocks.GIANT_VOLCANO_SPONGE, new Item.Properties()));
+	public static final BlockItem ICE_ALGAE = ITEM_REGISTRY.register("ice_algae", new BlockItem(ModBlocks.ICE_ALGAE, new Item.Properties()));
+	public static final BlockItem BARNACLE = ITEM_REGISTRY.register("barnacle", new BlockItem(ModBlocks.BARNACLE, new Item.Properties()));
 	
 	public static final class Tags
 	{

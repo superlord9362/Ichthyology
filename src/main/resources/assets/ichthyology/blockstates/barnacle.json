@@ -1,0 +1,252 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "down": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "stage": "1"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_1",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "stage": "2"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_2",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "stage": "3"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_3",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "stage": "4"
+      },
+      "apply": {
+        "model": "ichthyology:block/barnacle_4",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

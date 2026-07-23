@@ -3,9 +3,14 @@ package fuffles.ichthyology.common.entity;
 import java.util.List;
 import java.util.function.Predicate;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.mojang.datafixers.DataFixUtils;
 
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -88,6 +93,23 @@ public class Discus extends AbstractIchthyologySchoolingFish {
 				this.mob.pathToLeader();
 			}
 		}
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.DISCUS_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.DISCUS_HURT;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.DISCUS_FLOP;
 	}
 
 	@Override

@@ -4,8 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-import fuffles.ichthyology.init.brain.ModActivities;
-import fuffles.ichthyology.init.brain.ModMemoryModuleTypes;
 import fuffles.ichthyology.init.brain.ModSensorTypes;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -76,13 +74,11 @@ public class RegistryRelay<T>
 
     public static void registerAll(RegisterEvent event)
     {
-        ModActivities.REGISTRY.registerContents(event);
         ModBlocks.REGISTRY.registerContents(event);
         ModEntityTypes.REGISTRY.registerContents(event);
         ModItems.ITEM_REGISTRY.registerContents(event);
         ModItems.SPAWN_EGG_REGISTRY.registerContents(event);
         ModLootItemFunctions.REGISTRY.registerContents(event);
-        ModMemoryModuleTypes.REGISTRY.registerContents(event);
         ModSensorTypes.REGISTRY.registerContents(event);
         ModSoundEvents.REGISTRY.registerContents(event);
     }

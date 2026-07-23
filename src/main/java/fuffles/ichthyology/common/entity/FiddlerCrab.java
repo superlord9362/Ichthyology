@@ -5,10 +5,13 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import org.jetbrains.annotations.NotNull;
+
 import fuffles.ichthyology.common.blocks.CrabBurrowingBlock;
 import fuffles.ichthyology.common.entity.navigator.DirectPathNavigator;
 import fuffles.ichthyology.common.entity.navigator.FlightMoveController;
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -22,6 +25,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -277,6 +281,18 @@ public class FiddlerCrab extends Animal implements Bucketable {
 	@Override
 	public SoundEvent getPickupSound() {
 		return SoundEvents.BUCKET_FILL_FISH;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.FIDDLER_CRAB_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.FIDDLER_CRAB_HURT;
 	}
 
 	public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {

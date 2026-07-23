@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:frozen_ocean",
+  "features": "ichthyology:placed_rare_antarctic_brittle_star",
+  "step": "vegetal_decoration"
+}

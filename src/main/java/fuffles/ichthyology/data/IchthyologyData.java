@@ -6,8 +6,11 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import fuffles.ichthyology.Ichthyology;
+import fuffles.ichthyology.init.ModConfiguredFeatures;
+import fuffles.ichthyology.init.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
@@ -20,6 +23,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class IchthyologyData
 {
     private static final RegistrySetBuilder BUILTIN_REGISTRIES = new RegistrySetBuilder()
+            .add(Registries.CONFIGURED_FEATURE, ctx -> ModConfiguredFeatures.bootstrap(ctx))
+            .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
             .add(ForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifierProvider::bootstrap);
 
     @SuppressWarnings("deprecation")

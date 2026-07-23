@@ -1,0 +1,8 @@
+{
+  "type": "ichthyology:dense_cluster",
+  "config": {
+    "state": {
+      "Name": "ichthyology:lollipop_sponge"
+    }
+  }
+}

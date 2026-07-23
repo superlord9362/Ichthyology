@@ -2,22 +2,30 @@ package fuffles.ichthyology.common.entity;
 
 import java.util.function.Predicate;
 
-import fuffles.ichthyology.common.entity.ai.BreedFishGoal;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import fuffles.ichthyology.common.entity.ai.BreedFishGoalRedux;
 import fuffles.ichthyology.init.ModBlocks;
 import fuffles.ichthyology.init.ModEntityTypes;
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -28,7 +36,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
@@ -37,11 +44,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class PeacockBass extends AbstractBreedableFish {
+public class PeacockBass extends AbstractAgeableFish {
 	private static final EntityDataAccessor<Boolean> HAS_EGGS = SynchedEntityData.defineId(PeacockBass.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> LAYING_EGGS = SynchedEntityData.defineId(PeacockBass.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Integer> ATTACK_TICK = SynchedEntityData.defineId(PeacockBass.class, EntityDataSerializers.INT);
@@ -50,7 +56,7 @@ public class PeacockBass extends AbstractBreedableFish {
 	private float prevMeleeProgress = 0.0F;
 
 	public static final Predicate<LivingEntity> SMALL_ENTITY = (entity) -> {
-		return entity.getBbWidth() <= 0.25F && entity.getType() != ModEntityTypes.PEACOCK_BASS && entity.getType() != ModEntityTypes.PEACOCK_BASS_BABY;
+		return entity.getBbWidth() <= 0.25F && entity.getType() != ModEntityTypes.PEACOCK_BASS;
 	};
 	
 	public static final Predicate<BlockState> ROE = (blockstate) -> {
@@ -63,7 +69,6 @@ public class PeacockBass extends AbstractBreedableFish {
 
 	protected void registerGoals() {
 		super.registerGoals();
-		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 10));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, LivingEntity.class, true, SMALL_ENTITY));
 		this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
@@ -145,6 +150,27 @@ public class PeacockBass extends AbstractBreedableFish {
 	public boolean onAttackAnimationFinish(Entity target) {
 		return target.hurt(this.damageSources().mobAttack(this), (float) ((int) this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
 	}
+	
+	protected void commonSaveToTag(CompoundTag tag, boolean bucketTag)
+	{
+		super.commonSaveToTag(tag, bucketTag);
+		if (!bucketTag) // Only babies are bucketable
+		{
+			tag.putBoolean("HasEggs", this.hasEggs());
+		}
+	}
+	
+	@Override
+	protected void commonLoadFromTag(CompoundTag tag, boolean bucketTag)
+	{
+		super.commonLoadFromTag(tag, bucketTag);
+		if (!bucketTag)
+		{
+			this.setHasEggs(tag.getBoolean("HasEggs"));
+		}
+		if (bucketTag && !tag.contains("Age", CompoundTag.TAG_INT))
+			this.setBaby(true);
+	}
 
 	public void aiStep() {
 		super.aiStep();
@@ -156,12 +182,32 @@ public class PeacockBass extends AbstractBreedableFish {
 			}
 		}
 	}
+	
+
+
+	@Override
+	public boolean hasCustomBabyDrops()
+	{
+		return true;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.PEACOCK_BASS_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.PEACOCK_BASS_HURT;
+	}
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 8.0D).add(Attributes.FOLLOW_RANGE, 10).add(Attributes.ATTACK_DAMAGE, 2);
 	}
 
-	static class PeacockBassBreedGoal extends BreedFishGoal {
+	static class PeacockBassBreedGoal extends BreedFishGoalRedux<PeacockBass> {
 		private final PeacockBass peacockBass;
 
 		PeacockBassBreedGoal(PeacockBass peacockBass, double speedModifier) {
@@ -174,7 +220,7 @@ public class PeacockBass extends AbstractBreedableFish {
 		}
 
 		protected void breed() {
-			ServerPlayer serverPlayer = this.fish.getLoveCause();
+			ServerPlayer serverPlayer = this.ageableFish.getLoveCause();
 			if (serverPlayer == null && this.partner.getLoveCause() != null) {
 				serverPlayer = this.partner.getLoveCause();
 			}
@@ -182,13 +228,13 @@ public class PeacockBass extends AbstractBreedableFish {
 				serverPlayer.awardStat(Stats.ANIMALS_BRED);
 			}
 			this.peacockBass.setHasEggs(true);
-			this.fish.setAge(6000);
+			this.ageableFish.setAge(6000);
 			this.partner.setAge(6000);
-			this.fish.resetLove();
+			this.ageableFish.resetLove();
 			this.partner.resetLove();
-			RandomSource randomSource = this.fish.getRandom();
+			RandomSource randomSource = this.ageableFish.getRandom();
 			if (this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-				this.level.addFreshEntity(new ExperienceOrb(this.level, this.fish.getX(), this.fish.getY(), this.fish.getZ(), randomSource.nextInt(7) + 1));
+				this.level.addFreshEntity(new ExperienceOrb(this.level, this.ageableFish.getX(), this.ageableFish.getY(), this.ageableFish.getZ(), randomSource.nextInt(7) + 1));
 			}
 		}
 	} 
@@ -222,9 +268,9 @@ public class PeacockBass extends AbstractBreedableFish {
 					peacockBass.setLayingEggs(true);
 				} else if (peacockBass.layEggsCounter > this.adjustedTickDelay(200)) {
 					Level level = peacockBass.level();
-					level.playSound((Player)null, blockpos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.3F, 0.9F + level.random.nextFloat() * 0.2F);
+					level.playSound((Player)null, blockpos, ModSoundEvents.PEACOCK_BASS_LAY_EGGS, SoundSource.BLOCKS, 0.3F, 0.9F + level.random.nextFloat() * 0.2F);
 					BlockState blockstate = ModBlocks.PEACOCK_BASS_ROE.defaultBlockState();
-					level.setBlock(blockPos, blockstate, 3);
+					level.setBlock(blockPos.above(), blockstate, 3);
 					peacockBass.setHasEggs(false);
 					peacockBass.setLayingEggs(false);
 					peacockBass.setInLoveTime(600);
@@ -235,10 +281,9 @@ public class PeacockBass extends AbstractBreedableFish {
 			}
 		}
 
-		@SuppressWarnings("deprecation")
 		protected boolean isValidTarget(LevelReader level, BlockPos pos) {
-			Block block = level.getBlockState(pos).getBlock();
-			return block == Blocks.WATER && level.getBlockState(pos.below()).isSolid();
+			return level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)
+					&& level.getBlockState(pos.above()).getBlock() == Blocks.WATER;
 		}
 	}
 	
@@ -249,10 +294,28 @@ public class PeacockBass extends AbstractBreedableFish {
 			return InteractionResult.PASS;
 		} else return super.mobInteract(pPlayer, pHand);
 	}
+	
+
+
+	@Override
+	public boolean isBucketable(Player player, InteractionHand hand)
+	{
+		return this.isBaby();
+	}
 
 	@Override
 	public ItemStack getBucketItemStack() {
-		return null;
+		return ModItems.PEACOCK_BASS_BABY_BUCKET.getDefaultInstance();
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.PEACOCK_BASS_FLOP;
+	}
+
+	@Override
+	public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
+		return ModEntityTypes.PEACOCK_BASS.create(serverLevel);
 	}
 
 }

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "position=0": { "model": "ichthyology:block/sea_whip_bottom" },
+    "position=1": { "model": "ichthyology:block/sea_whip_middle" },
+    "position=2": { "model": "ichthyology:block/sea_whip_top" }
+  }
+}

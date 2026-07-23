@@ -4,12 +4,17 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Predicate;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.mojang.datafixers.DataFixUtils;
 
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -26,14 +31,11 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraft.world.entity.animal.horse.SkeletonHorse;
 import net.minecraft.world.entity.animal.horse.ZombieHorse;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 public class Piranha extends AbstractIchthyologySchoolingFish {
@@ -162,14 +164,27 @@ public class Piranha extends AbstractIchthyologySchoolingFish {
 			}
 		}
 		if (this.getTarget() != null) {
+			if (this.getTarget().isRemoved()) {
+				this.setTarget(null);
+			}
+		}
+		if (this.getTarget() != null) {
 			if (!this.getTarget().isInWater()) {
 				this.setAngry(false);
 				this.setTarget(null);
 			}
-			if (this.getTarget().isAlive() && this.getTarget() != null) {
-				this.setAngry(true);	
-			} else this.setTarget(null);
+			if (this.getTarget() != null) {
+				if (this.getTarget().isAlive()) {
+					this.setAngry(true);	
+				} else {
+					this.setAngry(false);
+					this.setTarget(null);
+				}
+			} else this.setAngry(false);
 		} else this.setAngry(false);
+		if (this.isAngry()) {
+			if (this.getTarget() == null) this.setAngry(false);
+		}
 		++this.ticksSinceEaten;
 		ItemStack itemstack = this.getItemBySlot(EquipmentSlot.MAINHAND);
 		if (this.ticksSinceEaten > 600) {
@@ -183,6 +198,23 @@ public class Piranha extends AbstractIchthyologySchoolingFish {
 			if (this.tickCount % 100 == 0) this.playSound(this.getEatingSound(itemstack), 1.0F, 1.0F);
 			this.level().broadcastEntityEvent(this, (byte)45);
 		}
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.PIRANHA_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.PIRANHA_HURT;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.PIRANHA_FLOP;
 	}
 
 	@SuppressWarnings("rawtypes")
@@ -217,20 +249,11 @@ public class Piranha extends AbstractIchthyologySchoolingFish {
 		public void tick() {
 			super.tick();
 			if (Piranha.this.getTarget() != null) {
-				if ((Piranha.this.getTarget() instanceof Zombie) && Piranha.this.getTarget().getHealth() == 0) {
-					Skeleton skeleton = new Skeleton(EntityType.SKELETON, Piranha.this.level());
-					skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.AIR));
-					skeleton.setPos(Piranha.this.getTarget().blockPosition().getX(), Piranha.this.getTarget().blockPosition().getY(), Piranha.this.getTarget().blockPosition().getZ());
-					Piranha.this.level().addFreshEntity(skeleton);
-				}
-				if (Piranha.this.getTarget() instanceof ZombieHorse && Piranha.this.getTarget().getHealth() == 0) {
-					SkeletonHorse skeleton = new SkeletonHorse(EntityType.SKELETON_HORSE, Piranha.this.level());
-					skeleton.setPos(Piranha.this.getTarget().blockPosition().getX(), Piranha.this.getTarget().blockPosition().getY(), Piranha.this.getTarget().blockPosition().getZ());
-					Piranha.this.level().addFreshEntity(skeleton);
-				}
 				if (Piranha.this.getTarget().getHealth() == 0) {
 					Piranha.this.setAngry(false);
 				}
+			} else {
+				Piranha.this.setAngry(false);
 			}
 		}
 

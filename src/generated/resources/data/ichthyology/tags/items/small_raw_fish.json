@@ -1,6 +1,6 @@
 {
   "values": [
-    "minecraft:cod",
+    "minecraft:pufferfish",
     "minecraft:tropical_fish",
     "ichthyology:blind_cave_tetra",
     "ichthyology:goldfish",
@@ -13,8 +13,11 @@
     "ichthyology:pleco",
     "ichthyology:archerfish",
     "ichthyology:mudskipper",
-    "ichthyology:catfish_baby",
-    "ichthyology:gar_baby",
-    "ichthyology:sturgeon_baby"
+    "ichthyology:peacock_bass_baby",
+    "ichthyology:fiddler_crab",
+    "ichthyology:crayfish",
+    "ichthyology:lanternfish",
+    "ichthyology:antarctic_silverfish",
+    "ichthyology:toothfish_baby"
   ]
 }

@@ -82,9 +82,6 @@ public class PerchModel<T extends Perch> extends RootedModel<T> implements IHold
 	@Override
 	public void setupAnim(Perch entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		float f = 0F + (-0.05F * Mth.sin(0.1F * ageInTicks));
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Body.x = Mth.sin(0.15F * ageInTicks);
 		this.Body.zRot = f;
 		this.Body.xRot = headPitch * Mth.DEG_TO_RAD;

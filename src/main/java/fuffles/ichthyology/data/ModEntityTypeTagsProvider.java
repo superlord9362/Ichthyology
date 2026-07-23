@@ -10,6 +10,7 @@ import fuffles.ichthyology.init.ModEntityTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
+import net.minecraft.world.entity.EntityType;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
@@ -32,7 +33,13 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     	this.tag(ModEntityTypes.Tags.SWAMP_FISH).add(ModEntityTypes.PERCH).add(ModEntityTypes.PLECO).add(ModEntityTypes.CRAYFISH).add(ModEntityTypes.GAR);
     	this.tag(ModEntityTypes.Tags.MANGROVE_FISH).add(ModEntityTypes.ARCHERFISH).add(ModEntityTypes.MUDSKIPPER);
     	this.tag(ModEntityTypes.Tags.DRIPSTONE_FISH).add(ModEntityTypes.OLM);
-    	this.tag(ModEntityTypes.Tags.DEEP_COLD_OCEAN_FISH).add(ModEntityTypes.STURGEON);
+    	this.tag(ModEntityTypes.Tags.DEEP_COLD_OCEAN_FISH).add(ModEntityTypes.STURGEON, ModEntityTypes.LANTERNFISH);
+    	this.tag(ModEntityTypes.Tags.DEFAULT_FISH).add(EntityType.SALMON).add(EntityType.COD);
+    	this.tag(ModEntityTypes.Tags.WARM_OCEAN_FISH).add(EntityType.TROPICAL_FISH).add(EntityType.PUFFERFISH);
+    	this.tag(ModEntityTypes.Tags.FROZEN_OCEAN_FISH).add(ModEntityTypes.ANTARCTIC_SILVERFISH).add(ModEntityTypes.ANTARCTIC_JELLYFISH).add(ModEntityTypes.TOOTHFISH);
+    	this.tag(ModEntityTypes.Tags.DEEP_FROZEN_OCEAN_FISH).add(ModEntityTypes.LANTERNFISH).add(ModEntityTypes.TOOTHFISH);
+    	this.tag(ModEntityTypes.Tags.DEEP_OCEAN_FISH).add(ModEntityTypes.LANTERNFISH);
+    	this.tag(ModEntityTypes.Tags.OCEAN_FISH).add(ModEntityTypes.LANTERNFISH);
     }
 	
 }

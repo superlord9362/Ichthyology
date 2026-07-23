@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:frozen_ocean",
+  "features": "ichthyology:placed_red_antarctic_starfish",
+  "step": "vegetal_decoration"
+}

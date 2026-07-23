@@ -10,6 +10,9 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+
+import java.util.Collections;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,8 +30,19 @@ public abstract class SalmonModelMixin<T extends Entity> extends HierarchicalMod
     @Redirect(method = "<init>(Lnet/minecraft/client/model/geom/ModelPart;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/geom/ModelPart;getChild(Ljava/lang/String;)Lnet/minecraft/client/model/geom/ModelPart;"))
     public ModelPart init(ModelPart root, String name)
     {
-        this.ichthyology$bodyFront = root.getChild("body_front");
-        return this.ichthyology$bodyFront.getChild(name);
+    	if (this.ichthyology$bodyFront == null && root.hasChild("body_front"))
+		{
+			this.ichthyology$bodyFront = root.getChild("body_front");
+		}
+		if (this.ichthyology$bodyFront != null && this.ichthyology$bodyFront.hasChild(name))
+		{
+			return this.ichthyology$bodyFront.getChild(name);
+		}
+		if (root.hasChild(name))
+		{
+			return root.getChild(name);
+		}
+		return new ModelPart(Collections.emptyList(), Collections.emptyMap());
     }
 
     @Inject(method = "createBodyLayer()Lnet/minecraft/client/model/geom/builders/LayerDefinition;", at = @At("HEAD"), cancellable = true)
@@ -50,7 +64,10 @@ public abstract class SalmonModelMixin<T extends Entity> extends HierarchicalMod
     @Inject(method = "setupAnim", at = @At("TAIL"))
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo cb)
     {
-        this.ichthyology$bodyFront.xRot = headPitch * Mth.DEG_TO_RAD;
-        this.ichthyology$bodyFront.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+    	if (this.ichthyology$bodyFront != null)
+		{
+			this.ichthyology$bodyFront.xRot = headPitch * Mth.DEG_TO_RAD;
+			this.ichthyology$bodyFront.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+		}
     }
 }

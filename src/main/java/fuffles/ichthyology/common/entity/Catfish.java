@@ -3,7 +3,6 @@ package fuffles.ichthyology.common.entity;
 import java.util.Collection;
 import java.util.function.Predicate;
 
-import fuffles.ichthyology.Ichthyology;
 import fuffles.ichthyology.common.entity.ai.BreedFishGoalRedux;
 import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.Direction;
@@ -12,9 +11,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
-import org.jetbrains.annotations.NotNull;
-
-import fuffles.ichthyology.common.entity.ai.BreedFishGoal;
 import fuffles.ichthyology.init.ModBlocks;
 import fuffles.ichthyology.init.ModEntityTypes;
 import fuffles.ichthyology.init.ModItems;
@@ -24,36 +20,31 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
+
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsFromKills
 {
-	public static final Predicate<LivingEntity> SMALL_ENTITY_PREDICATE = entity -> (entity.getBbWidth() < ModEntityTypes.CATFISH.getWidth() && entity.getType() != ModEntityTypes.CATFISH) || entity.getType() == ModEntityTypes.CRAYFISH;
+	public static final Predicate<LivingEntity> SMALL_ENTITY_PREDICATE = entity -> (entity.getBbWidth() < ModEntityTypes.CATFISH.getWidth() && entity.getType() != ModEntityTypes.CATFISH && entity.getType() != EntityType.PLAYER) || entity.getType() == ModEntityTypes.CRAYFISH;
 	private static final EntityDataAccessor<Boolean> HAS_EGGS = SynchedEntityData.defineId(Catfish.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> LAYING_EGGS = SynchedEntityData.defineId(Catfish.class, EntityDataSerializers.BOOLEAN);
 	//private static final EntityDataAccessor<Boolean> HUNTING = SynchedEntityData.defineId(Catfish.class, EntityDataSerializers.BOOLEAN);
@@ -95,7 +86,7 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 		this.entityData.set(LAYING_EGGS, isLayingEggs);
 	}
 
-    /*public boolean isHunting()
+	/*public boolean isHunting()
     {
         return this.entityData.get(HUNTING);
     }
@@ -114,9 +105,7 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 	protected void registerGoals()
 	{
 		super.registerGoals();
-		//Tempt goal needed
-		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 10));
-		this.goalSelector.addGoal(1, new PanicGoal(this, 1.2D));
+		this.goalSelector.addGoal(3, new TemptGoal(this, 1.25D, Ingredient.of(new ItemStack(ModItems.CRAYFISH)), false));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(0, new Catfish.CatfishRestInVegetationGoal(this,1, 10, 5));
 		this.goalSelector.addGoal(2, new Catfish.CatfishSuckUpEnemyGoal(this, 1, true));
@@ -137,6 +126,18 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 	}
 
 	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.CATFISH_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.CATFISH_HURT;
+	}
+
+	@Override
 	public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob)
 	{
 		return ModEntityTypes.CATFISH.create(serverLevel);
@@ -146,6 +147,14 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 	public boolean isBucketable(Player player, InteractionHand hand)
 	{
 		return this.isBaby();
+	}
+
+	public boolean requiresCustomPersistence() {
+		return super.requiresCustomPersistence() || this.fromBucket();
+	}
+
+	public boolean removeWhenFarAway(double pDistanceToClosestPlayer) {
+		return !this.fromBucket() && !this.hasCustomName();
 	}
 
 	@Override
@@ -202,7 +211,6 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 	@Override
 	public boolean manipulateDrops(LivingEntity victim, Collection<ItemEntity> drops, DamageSource source, int lootingLevel)
 	{
-		// Might be fun to store items from kills in this, but ehh that would be a lot of extra work
 		return false;
 	}
 
@@ -216,7 +224,7 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 		@Override
 		public double acceptedDistance()
 		{
-			return 0.1D;
+			return 1.5D;
 		}
 
 		@Override
@@ -229,13 +237,14 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 		protected boolean isValidTarget(LevelReader levelReader, BlockPos blockPos)
 		{
 			BlockPos belowPos = blockPos.below();
-			return levelReader.getBlockState(blockPos).is(ModBlocks.Tags.CATFISH_RESTING_SPOTS) && levelReader.getBlockState(belowPos).isFaceSturdy(levelReader, belowPos, Direction.UP);
+			return levelReader.getBlockState(blockPos).is(ModBlocks.Tags.CATFISH_RESTING_SPOTS)
+					&& levelReader.getBlockState(belowPos).isFaceSturdy(levelReader, belowPos, Direction.UP);
 		}
 
 		@Override
 		protected BlockPos getMoveToTarget()
 		{
-			return this.blockPos;
+			return this.blockPos.below();
 		}
 
 		@Override
@@ -247,7 +256,10 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 		@Override
 		public boolean canContinueToUse()
 		{
-			return this.isValidTarget(this.mob.level(), this.blockPos) && this.mob.level().isDay();
+			if (!this.mob.level().isDay()) return false;
+			if (!this.isValidTarget(this.mob.level(), this.blockPos)) return false;
+			return this.mob.distanceToSqr(
+					this.blockPos.getX() + 0.5, this.blockPos.getY(), this.blockPos.getZ() + 0.5) < 9.0;
 		}
 	}
 
@@ -260,7 +272,7 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 
 		protected void checkAndPerformAttack(LivingEntity enemy, double distToEnemySqr)
 		{
-			if (enemy.isEffectiveAi())
+			if (enemy.isEffectiveAi() && !(enemy instanceof Player))
 			{
 				if (enemy.getBoundingBox().intersects(this.mob.getBoundingBox()))
 				{
@@ -369,8 +381,8 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 
 				if (this.actionTicks > this.adjustedTickDelay(200))
 				{
-					this.mob.level().playSound(null, this.mob.blockPosition(), ModSoundEvents.CATFISH_LAY_EGGS, SoundSource.BLOCKS, 0.3F, 0.9F + this.mob.level().random.nextFloat() * 0.2F);
-					this.mob.level().setBlock(this.blockPos, ModBlocks.CATFISH_ROE.defaultBlockState(), Block.UPDATE_ALL);
+					this.mob.level().playSound(null, this.mob.blockPosition(), ModSoundEvents.CATFISH_LAY_EGGS, SoundSource.BLOCKS, 0.3F, 0.9F + this.mob.level().getRandom().nextFloat() * 0.2F);
+					this.mob.level().setBlock(this.blockPos.above(), ModBlocks.CATFISH_ROE.defaultBlockState(), Block.UPDATE_ALL);
 					catfish.setHasEggs(false);
 					catfish.setLayingEggs(false);
 					catfish.setInLoveTime(600);
@@ -384,7 +396,8 @@ public class Catfish extends AbstractAgeableFish implements ManipulatesMobDropsF
 		@Override
 		protected boolean isValidTarget(LevelReader level, BlockPos pos)
 		{
-			return level.getBlockState(pos).is(Blocks.WATER) && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+			return level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)
+					&& level.getBlockState(pos.above()).is(Blocks.WATER);
 		}
 
 		@Override

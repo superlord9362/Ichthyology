@@ -1,62 +1,14 @@
 package fuffles.ichthyology.client;
 
 import fuffles.ichthyology.Ichthyology;
-import fuffles.ichthyology.client.entity.model.AfricanCichlidModel;
-import fuffles.ichthyology.client.entity.model.AngelfishModel;
-import fuffles.ichthyology.client.entity.model.ArcherfishModel;
-import fuffles.ichthyology.client.entity.model.BlindCaveTetraModel;
-import fuffles.ichthyology.client.entity.model.CarpModel;
-import fuffles.ichthyology.client.entity.model.CatfishBabyModel;
-import fuffles.ichthyology.client.entity.model.CatfishModel;
-import fuffles.ichthyology.client.entity.model.CrayfishModel;
-import fuffles.ichthyology.client.entity.model.DiscusModel;
-import fuffles.ichthyology.client.entity.model.FiddlerCrabModel;
-import fuffles.ichthyology.client.entity.model.FlowerhornModel;
-import fuffles.ichthyology.client.entity.model.GarBabyModel;
-import fuffles.ichthyology.client.entity.model.GarModel;
-import fuffles.ichthyology.client.entity.model.GoldfishModel;
-import fuffles.ichthyology.client.entity.model.MudskipperModel;
-import fuffles.ichthyology.client.entity.model.NeonTetraModel;
-import fuffles.ichthyology.client.entity.model.OlmModel;
-import fuffles.ichthyology.client.entity.model.PeacockBassBabyModel;
-import fuffles.ichthyology.client.entity.model.PeacockBassModel;
-import fuffles.ichthyology.client.entity.model.PerchModel;
-import fuffles.ichthyology.client.entity.model.PiranhaModel;
-import fuffles.ichthyology.client.entity.model.PlecoModel;
-import fuffles.ichthyology.client.entity.model.SturgeonBabyModel;
-import fuffles.ichthyology.client.entity.model.SturgeonModel;
-import fuffles.ichthyology.client.entity.model.TilapiaModel;
-import fuffles.ichthyology.client.entity.renderer.AfricanCichlidRenderer;
-import fuffles.ichthyology.client.entity.renderer.AngelfishRenderer;
-import fuffles.ichthyology.client.entity.renderer.ArcherfishRenderer;
-import fuffles.ichthyology.client.entity.renderer.ArcherfishSpitRenderer;
-import fuffles.ichthyology.client.entity.renderer.BlindCaveTetraRenderer;
-import fuffles.ichthyology.client.entity.renderer.CarpRenderer;
-import fuffles.ichthyology.client.entity.renderer.CatfishRenderer;
-import fuffles.ichthyology.client.entity.renderer.CrayfishRenderer;
-import fuffles.ichthyology.client.entity.renderer.DiscusRenderer;
-import fuffles.ichthyology.client.entity.renderer.FiddlerCrabRenderer;
-import fuffles.ichthyology.client.entity.renderer.FlowerhornRenderer;
-import fuffles.ichthyology.client.entity.renderer.GarBabyRenderer;
-import fuffles.ichthyology.client.entity.renderer.GarRenderer;
-import fuffles.ichthyology.client.entity.renderer.GoldfishRenderer;
-import fuffles.ichthyology.client.entity.renderer.MudskipperRenderer;
-import fuffles.ichthyology.client.entity.renderer.NeonTetraRenderer;
-import fuffles.ichthyology.client.entity.renderer.OlmRenderer;
-import fuffles.ichthyology.client.entity.renderer.PeacockBassBabyRenderer;
-import fuffles.ichthyology.client.entity.renderer.PeacockBassRenderer;
-import fuffles.ichthyology.client.entity.renderer.PerchRenderer;
-import fuffles.ichthyology.client.entity.renderer.PiranhaRenderer;
-import fuffles.ichthyology.client.entity.renderer.PlecoRenderer;
-import fuffles.ichthyology.client.entity.renderer.SturgeonBabyRenderer;
-import fuffles.ichthyology.client.entity.renderer.SturgeonRenderer;
-import fuffles.ichthyology.client.entity.renderer.TilapiaRenderer;
+import fuffles.ichthyology.client.entity.model.*;
+import fuffles.ichthyology.client.entity.renderer.*;
+import fuffles.ichthyology.init.ModBlockEntityTypes;
 import fuffles.ichthyology.init.ModBlocks;
 import fuffles.ichthyology.init.ModEntityTypes;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -108,6 +60,16 @@ public class ClientEvents {
 	public static final ModelLayerLocation FIDDLER_CRAB = modelLayer("fiddler_crab");
 	public static final ModelLayerLocation OLM = modelLayer("olm");
 	public static final ModelLayerLocation FLOWERHORN = modelLayer("flowerhorn");
+	public static final ModelLayerLocation RED_ANTARCTIC_STARFISH = modelLayer("red_antarctic_starfish");
+	public static final ModelLayerLocation ANTARCTIC_BRITTLE_STAR = modelLayer("antarctic_brittle_star");
+	public static final ModelLayerLocation ONE_STOMPHIA = modelLayer("one_stomphia");
+	public static final ModelLayerLocation TWO_STOMPHIA = modelLayer("two_stomphia");
+	public static final ModelLayerLocation THREE_STOMPHIA = modelLayer("three_stomphia");
+	public static final ModelLayerLocation ANTARCTIC_SILVERFISH = modelLayer("antarctic_silverfish");
+	public static final ModelLayerLocation LANTERNFISH = modelLayer("lanternfish");
+	public static final ModelLayerLocation ANTARCTIC_JELLYFISH = modelLayer("antarctic_jellyfish");
+	public static final ModelLayerLocation TOOTHFISH = modelLayer("toothfish");
+	public static final ModelLayerLocation TOOTHFISH_BABY = modelLayer("toothfish_baby");
 	
 	@SubscribeEvent
 	public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
@@ -128,14 +90,17 @@ public class ClientEvents {
 		event.registerEntityRenderer(ModEntityTypes.CRAYFISH, CrayfishRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.CATFISH, CatfishRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.PEACOCK_BASS, PeacockBassRenderer::new);
-		event.registerEntityRenderer(ModEntityTypes.PEACOCK_BASS_BABY, PeacockBassBabyRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.GAR, GarRenderer::new);
-		event.registerEntityRenderer(ModEntityTypes.GAR_BABY, GarBabyRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.STURGEON, SturgeonRenderer::new);
-		event.registerEntityRenderer(ModEntityTypes.STURGEON_BABY, SturgeonBabyRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.FIDDLER_CRAB, FiddlerCrabRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.OLM, OlmRenderer::new);
 		event.registerEntityRenderer(ModEntityTypes.FLOWERHORN, FlowerhornRenderer::new);
+		event.registerEntityRenderer(ModEntityTypes.ANTARCTIC_SILVERFISH, AntarcticSilverfishRenderer::new);
+		event.registerEntityRenderer(ModEntityTypes.LANTERNFISH, LanternfishRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntityTypes.RED_ANTARCTIC_STARFISH.get(), RedAntarcticStarfishRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntityTypes.STOMPHIA.get(), StomphiaRenderer::new);
+		event.registerEntityRenderer(ModEntityTypes.ANTARCTIC_JELLYFISH, AntarcticJellyfishRenderer::new);
+		event.registerEntityRenderer(ModEntityTypes.TOOTHFISH, ToothfishRenderer::new);
 	}
 	
 	@SubscribeEvent
@@ -165,18 +130,40 @@ public class ClientEvents {
 		event.registerLayerDefinition(FIDDLER_CRAB, FiddlerCrabModel::createBodyLayer);
 		event.registerLayerDefinition(OLM, OlmModel::createBodyLayer);
 		event.registerLayerDefinition(FLOWERHORN, FlowerhornModel::createBodyLayer);
+		event.registerLayerDefinition(RED_ANTARCTIC_STARFISH, RedAntarcticStarfishModel::createBodyLayer);
+		event.registerLayerDefinition(ANTARCTIC_BRITTLE_STAR, AntarcticBrittleStarModel::createBodyLayer);
+		event.registerLayerDefinition(ONE_STOMPHIA, OneStomphiaModel::createBodyLayer);
+		event.registerLayerDefinition(TWO_STOMPHIA, TwoStomphiaModel::createBodyLayer);
+		event.registerLayerDefinition(THREE_STOMPHIA, ThreeStomphiaModel::createBodyLayer);
+		event.registerLayerDefinition(ANTARCTIC_SILVERFISH, AntarcticSilverfishModel::createBodyLayer);
+		event.registerLayerDefinition(LANTERNFISH, LanternfishModel::createBodyLayer);
+		event.registerLayerDefinition(ANTARCTIC_JELLYFISH, AntarcticJellyfishModel::createBodyLayer);
+		event.registerLayerDefinition(TOOTHFISH, ToothfishModel::createBodyLayer);
+		event.registerLayerDefinition(TOOTHFISH_BABY, ToothfishBabyModel::createBodyLayer);
 	}
 	
 	@SuppressWarnings("deprecation")
 	public static void setupBlockRenders() {
 		RenderType cutoutRenderType = RenderType.cutout();
+//		RenderType cutoutMippedRenderType = RenderType.cutoutMipped();
 		RenderType translucentRenderType = RenderType.translucent();
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.CATFISH_ROE, cutoutRenderType);
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.PEACOCK_BASS_ROE, cutoutRenderType);
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.GAR_ROE, cutoutRenderType);
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.STURGEON_ROE, cutoutRenderType);
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.OLM_EGGS, translucentRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.TOOTHFISH_ROE, cutoutRenderType);
 		ItemBlockRenderTypes.setRenderLayer(Blocks.FROGSPAWN, translucentRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.DROOPY_SEA_PEN, translucentRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.ICE_ALGAE, translucentRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.ANTARCTIC_SEA_URCHIN, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.PENCIL_URCHIN, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.LOLLIPOP_SPONGE, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.BOREAL_HORNY_SPONGE, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.ANTARCTIC_ANEMONE, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.SEA_WHIP, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.GIANT_VOLCANO_SPONGE, cutoutRenderType);
+		ItemBlockRenderTypes.setRenderLayer(ModBlocks.BARNACLE, cutoutRenderType);
 	}
 
 }

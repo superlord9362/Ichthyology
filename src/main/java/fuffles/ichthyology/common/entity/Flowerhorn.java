@@ -1,6 +1,11 @@
 package fuffles.ichthyology.common.entity;
 
+import org.jetbrains.annotations.NotNull;
+
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -25,7 +30,18 @@ public class Flowerhorn extends AbstractIchthyologyFish {
 	public ItemStack getBucketItemStack() {
 		return new ItemStack(ModItems.FLOWERHORN_BUCKET);
 	}
-	
+
+	public void aiStep() {
+		if (!this.isInWater() && this.onGround() && this.verticalCollision) {
+			this.setDeltaMovement(this.getDeltaMovement().add((double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F), (double)0.4F, (double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F)));
+			this.setOnGround(false);
+			this.hasImpulse = true;
+			this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+		}
+
+		super.aiStep();
+	}
+
 	protected void registerGoals() {
 		super.registerGoals();
 		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 10));
@@ -41,7 +57,7 @@ public class Flowerhorn extends AbstractIchthyologyFish {
 		}
 		return flag;
 	}
-	
+
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 4.0D).add(Attributes.FOLLOW_RANGE, 10).add(Attributes.ATTACK_DAMAGE, 1);
 	}
@@ -49,6 +65,23 @@ public class Flowerhorn extends AbstractIchthyologyFish {
 	@Override
 	public ItemStack getPickedResult(HitResult target) {
 		return new ItemStack(ModItems.FLOWERHORN_SPAWN_EGG);
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.FLOWERHORN_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.FLOWERHORN_HURT;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.FLOWERHORN_FLOP;
 	}
 
 }

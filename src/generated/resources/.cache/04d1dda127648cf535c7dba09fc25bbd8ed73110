@@ -1,3 +1,5 @@
-// 1.20.1	2025-12-12T00:12:18.4229174	Tags for minecraft:block mod id ichthyology
-d981c0e0833fef2fec54c93cf98453902bf7db7c data/ichthyology/tags/blocks/amphibious_eggs.json
+// 1.20.1	2026-07-19T19:39:48.2770027	Tags for minecraft:block mod id ichthyology
+99a4cb114a65fc5ea080b438818e8b384ed0d2b0 data/ichthyology/tags/blocks/amphibious_eggs.json
+53856c28e668e01d8cb6e8e41786b922ecf838d3 data/ichthyology/tags/blocks/barnacle_growth_blocks.json
+cbb8c486b5537e3e8fa30e8336954a7d6bf52720 data/ichthyology/tags/blocks/catfish_resting_spots.json
 a3c41f45737082ff662c6de12ed26746825c961f data/ichthyology/tags/blocks/stripped_logs.json

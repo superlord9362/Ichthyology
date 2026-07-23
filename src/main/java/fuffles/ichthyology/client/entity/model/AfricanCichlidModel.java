@@ -44,9 +44,6 @@ public class AfricanCichlidModel<T extends Entity> extends RootedModel<T> {
 	@Override
 	public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		float f = 0F + (-0.1F * Mth.sin(0.1F * ageInTicks));
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.body.x = Mth.sin(0.2F * ageInTicks);
 		this.body.zRot = f;
 		this.body.xRot = headPitch * Mth.DEG_TO_RAD;

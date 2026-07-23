@@ -15,6 +15,7 @@ import fuffles.ichthyology.common.entity.navigator.FlightMoveController;
 import fuffles.ichthyology.init.ModBlocks;
 import fuffles.ichthyology.init.ModEntityDataSerializers;
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -25,6 +26,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -34,6 +36,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -232,6 +235,18 @@ public class Olm extends AbstractBreedableFish {
 	public void setBesideClimbableBlock(boolean climbing) {
 		
 	}
+	
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.OLM_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.OLM_HURT;
+	}
 
 	@Override
 	protected void defineSynchedData() {
@@ -245,18 +260,16 @@ public class Olm extends AbstractBreedableFish {
 
 	public void readAdditionalSaveData(CompoundTag compound) {
 		super.readAdditionalSaveData(compound);
-		this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
-		compound.putBoolean("HasEggs", this.hasEggs());
-		this.getVariant().writeVariant(compound);
+		this.setHasEggs(compound.getBoolean("HasEggs"));
+		Olm.Variant variant = Olm.Variant.readVariant(compound);
+		if (variant != null) this.setVariant(variant);
 	}
 
 	public void addAdditionalSaveData(CompoundTag compound) {
 		super.addAdditionalSaveData(compound);	
 		compound.putByte("AttachFace", (byte) this.entityData.get(ATTACHED_FACE).get3DDataValue());
-		this.setHasEggs(compound.getBoolean("HasEggs"));
-		Olm.Variant variant = Olm.Variant.readVariant(compound);
-		this.entityData.set(ATTACHED_FACE, Direction.from3DDataValue(compound.getByte("AttachFace")));
-		if (variant != null) this.setVariant(variant);
+		compound.putBoolean("HasEggs", this.hasEggs());
+		this.getVariant().writeVariant(compound);
 	}
 
 	@Override
@@ -287,7 +300,11 @@ public class Olm extends AbstractBreedableFish {
 	}
 
 	public boolean isFood(ItemStack pStack) {
-		return pStack.is(ModItems.CRAYFISH) && pStack.getTag().get("Variant").getAsString() == "cave";
+		if (pStack.is(ModItems.CRAYFISH)) {
+			if (pStack.hasTag()) {
+				return pStack.getTag().get("Variant").getAsString().equals("cave");
+			} else return false;
+		} else return false;
 	}
 
 	public static boolean createBucketDescriptor(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced, @NotNull Style defaultStyle) {
@@ -339,7 +356,7 @@ public class Olm extends AbstractBreedableFish {
 
 
 		public double acceptedDistance() {
-			return 1D;
+			return 2D;
 		}
 
 		public boolean canUse() {

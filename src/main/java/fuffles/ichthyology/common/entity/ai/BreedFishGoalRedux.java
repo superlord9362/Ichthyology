@@ -2,15 +2,12 @@ package fuffles.ichthyology.common.entity.ai;
 
 import fuffles.ichthyology.common.entity.AbstractAgeableFish;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
-import java.util.List;
 
 //Shallow BreedGoal copy
 public class BreedFishGoalRedux<T extends AbstractAgeableFish> extends Goal

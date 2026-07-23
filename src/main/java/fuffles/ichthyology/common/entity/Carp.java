@@ -90,8 +90,10 @@ public class Carp extends AbstractModFish {
 
 		if (!this.getVariant().isSpecial() && special.isPresent())
 		{
-			if (!this.level().isClientSide())
-				this.setVariant(special.get());
+            this.level().playLocalSound(this.getX(), this.getEyeY(), this.getZ(), ModSoundEvents.CARP_CONVERT, this.getSoundSource(), 1.0F + this.random.nextFloat(), this.random.nextFloat() * 0.7F + 0.3F, false);
+			if (!this.level().isClientSide()) {
+	            this.setVariant(special.get());
+			}
 
 			if (!player.getAbilities().instabuild)
 			{

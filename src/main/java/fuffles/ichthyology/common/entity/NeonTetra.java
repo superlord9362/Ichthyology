@@ -1,16 +1,24 @@
 package fuffles.ichthyology.common.entity;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.NotNull;
 
 import com.google.common.base.Predicate;
 import com.mojang.datafixers.DataFixUtils;
 
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -24,14 +32,70 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class NeonTetra extends AbstractIchthyologySchoolingFish {
+	public static final Map<UUID, List<NeonTetra>> BOID_GROUPS = new HashMap<>();
+	private UUID boidGroupId = null;
+	private int boidRejoinCooldown = 0;
+	private static final int HURT_REJOIN_COOLDOWN = 60;
 
+	private void joinBoidGroup(UUID groupId) {
+		leaveBoidGroup();
+		boidGroupId = groupId;
+		BOID_GROUPS.computeIfAbsent(groupId, k -> new ArrayList<>()).add(this);
+	}
+
+	private void leaveBoidGroup() {
+		if (boidGroupId != null) {
+			List<NeonTetra> members = BOID_GROUPS.get(boidGroupId);
+			if (members != null) {
+				members.remove(this);
+				if (members.isEmpty()) {
+					BOID_GROUPS.remove(boidGroupId);
+				}
+			}
+			boidGroupId = null;
+		}
+	}
+
+	private void disbandBoidGroup() {
+		if (boidGroupId == null) return;
+		List<NeonTetra> members = BOID_GROUPS.remove(boidGroupId);
+		if (members != null) {
+			for (NeonTetra fish : new ArrayList<>(members)) {
+				fish.boidGroupId = null;
+				fish.boidRejoinCooldown = HURT_REJOIN_COOLDOWN;
+			}
+		}
+		boidGroupId = null;
+	}
+
+	private List<NeonTetra> getBoidGroupMembers() {
+		if (boidGroupId == null) return List.of();
+		List<NeonTetra> members = BOID_GROUPS.get(boidGroupId);
+		return members != null ? members : List.of();
+	}
+	
 	public NeonTetra(EntityType<? extends WaterAnimal> p_30341_, Level p_30342_) {
 		super(p_30341_, p_30342_);
 	}
 
 	@Override
+	public void remove(RemovalReason reason) {
+		leaveBoidGroup();
+		super.remove(reason);
+	}
+
+	@Override
+	public boolean hurt(DamageSource source, float amount) {
+		boolean wasHurt = super.hurt(source, amount);
+		if (wasHurt) {
+			disbandBoidGroup();
+		}
+		return wasHurt;
+	}
+
+	@Override
 	public int getMaxSchoolSize() {
-		return 12;
+		return 20;
 	}
 
 	@Override
@@ -49,6 +113,21 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 		this.goalSelector.addGoal(5, new BoidGoal(this, 0.5f, 0.2f, 8 / 20f, 1 / 20f));
 		this.goalSelector.addGoal(3, new StayInWaterGoal(this));
 		this.goalSelector.addGoal(2, new LimitSpeedAndLookInVelocityDirectionGoal(this, 0.2f, 0.4f));
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSoundEvents.NEON_TETRA_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource) {
+		return ModSoundEvents.NEON_TETRA_HURT;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.NEON_TETRA_FLOP;
 	}
 
 	class NeonTetraFollowFlockLeaderGoal extends Goal {
@@ -121,19 +200,27 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 		public final float separationRange;
 		public final float alignmentInfluence;
 		public final float cohesionInfluence;
-		private final Mob mob;
+
+		private final NeonTetra mob; 
 		private int timeToFindNearbyEntities;
-		List<? extends Mob> nearbyMobs;
+		private int timeToManageGroups;
+
+		List<NeonTetra> groupMates;
+
 		private boolean enabled = true;
+
+		private static final int GROUP_MANAGEMENT_INTERVAL = 60;
 
 		public BoidGoal(Mob mob, float separationInfluence, float separationRange, float alignmentInfluence, float cohesionInfluence) {
 			timeToFindNearbyEntities = 0;
+			timeToManageGroups = mob.getRandom().nextInt(GROUP_MANAGEMENT_INTERVAL);
 
-			this.mob = mob;
+			this.mob = (NeonTetra) mob;
 			this.separationInfluence = separationInfluence;
 			this.separationRange = separationRange;
 			this.alignmentInfluence = alignmentInfluence;
 			this.cohesionInfluence = cohesionInfluence;
+			this.groupMates = new ArrayList<>();
 		}
 
 		@Override
@@ -141,21 +228,29 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 			return true;
 		}
 
+		@Override
 		public void tick() {
-			if (!enabled) {
-				return;
+			if (!enabled) return;
+
+			if (mob.boidRejoinCooldown > 0) {
+				mob.boidRejoinCooldown--;
 			}
 
-			if (--this.timeToFindNearbyEntities <= 0) {
-				this.timeToFindNearbyEntities = this.adjustedTickDelay(40);
-				nearbyMobs = getNearbyEntitiesOfSameClass(mob);
+			if (--timeToFindNearbyEntities <= 0) {
+			    timeToFindNearbyEntities = adjustedTickDelay(40);
+			    refreshGroupMates();
 			} else {
-				nearbyMobs.removeIf(LivingEntity::isDeadOrDying);
+			    groupMates.removeIf(LivingEntity::isDeadOrDying);
 			}
 
-			if (nearbyMobs.isEmpty()) {
-				LOGGER.warn("No nearby entities found. There should always be at least the entity itself. Will disable behavior for this entity instead of crash for compatibility reasons");
-				enabled = false;
+			if (--timeToManageGroups <= 0) {
+			    timeToManageGroups = adjustedTickDelay(GROUP_MANAGEMENT_INTERVAL);
+			    manageGroups();
+			    refreshGroupMates();
+			}
+
+			if (groupMates.isEmpty()) {
+			    return;
 			}
 
 			mob.addDeltaMovement(random());
@@ -164,65 +259,203 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 			mob.addDeltaMovement(separation());
 		}
 
-		public static List<? extends Mob> getNearbyEntitiesOfSameClass(Mob mob) {
-			Predicate<Mob> predicate = (_mob) -> true;
+		private void refreshGroupMates() {
+			if (mob.boidGroupId == null) {
+				groupMates = new ArrayList<>(List.of(mob));
+				return;
+			}
 
-			return mob.level().getEntitiesOfClass(mob.getClass(), mob.getBoundingBox().inflate(4.0, 4.0, 4.0), predicate);
+			List<NeonTetra> members = mob.getBoidGroupMembers();
+			groupMates = new ArrayList<>();
+			for (NeonTetra fish : members) {
+				if (!fish.isDeadOrDying()) {
+					groupMates.add(fish);
+				}
+			}
+
+			if (groupMates.isEmpty()) {
+				LOGGER.warn("BoidGoal: group {} has no living members — cleaning up", mob.boidGroupId);
+				mob.leaveBoidGroup();
+				groupMates.add(mob);
+			}
+		}
+
+		private void manageGroups() {
+			pruneDeadMembers();
+
+			List<NeonTetra> nearbyFish = mob.level().getEntitiesOfClass(NeonTetra.class, mob.getBoundingBox().inflate(8.0, 8.0, 8.0));
+
+			int maxSize = mob.getMaxSchoolSize();
+
+			for (NeonTetra fish : nearbyFish) {
+				if (fish.boidGroupId == null && fish.boidRejoinCooldown <= 0) {
+					assignToNearestGroup(fish, nearbyFish, maxSize);
+				}
+			}
+
+			if (mob.boidGroupId != null) {
+				List<NeonTetra> members = new ArrayList<>(mob.getBoidGroupMembers());
+				if (members.size() > maxSize) {
+					splitGroup(members);
+				}
+			}
+
+			if (mob.boidGroupId != null) {
+				migrateToCloserGroup(nearbyFish, maxSize);
+			}
+		}
+
+		private void pruneDeadMembers() {
+			List<UUID> emptyGroups = new ArrayList<>();
+			for (Map.Entry<UUID, List<NeonTetra>> entry : BOID_GROUPS.entrySet()) {
+				entry.getValue().removeIf(fish -> fish.isDeadOrDying() || fish.isRemoved());
+				if (entry.getValue().isEmpty()) {
+					emptyGroups.add(entry.getKey());
+				}
+			}
+			for (UUID id : emptyGroups) {
+				BOID_GROUPS.remove(id);
+			}
+		}
+
+		private void assignToNearestGroup(NeonTetra fish, List<NeonTetra> nearby, int maxSize) {
+			UUID bestGroup = null;
+			double bestDist = Double.MAX_VALUE;
+
+			for (NeonTetra other : nearby) {
+				if (other == fish) continue;
+				if (other.boidGroupId == null) continue;
+				List<NeonTetra> members = BOID_GROUPS.get(other.boidGroupId);
+				if (members == null || members.size() >= maxSize) continue;
+
+				double dist = fish.position().distanceToSqr(centroid(members));
+				if (dist < bestDist) {
+					bestDist = dist;
+					bestGroup = other.boidGroupId;
+				}
+			}
+
+			if (bestGroup != null) {
+				fish.joinBoidGroup(bestGroup);
+			} else {
+				UUID newId = UUID.randomUUID();
+				fish.joinBoidGroup(newId);
+			}
+		}
+
+		private void splitGroup(List<NeonTetra> members) {
+			NeonTetra seedA = members.get(0);
+			NeonTetra seedB = null;
+			double maxDist = -1;
+
+			for (NeonTetra candidate : members) {
+				double dist = seedA.position().distanceToSqr(candidate.position());
+				if (dist > maxDist) {
+					maxDist = dist;
+					seedB = candidate;
+				}
+			}
+
+			if (seedB == null || seedB == seedA) return;
+
+			UUID groupA = seedA.boidGroupId;
+			UUID groupB = UUID.randomUUID();
+
+			for (NeonTetra fish : members) {
+				double distA = fish.position().distanceToSqr(seedA.position());
+				double distB = fish.position().distanceToSqr(seedB.position());
+				if (distA <= distB) {
+					if (!groupA.equals(fish.boidGroupId)) {
+						fish.joinBoidGroup(groupA);
+					}
+				} else {
+					fish.joinBoidGroup(groupB);
+				}
+			}
+		}
+
+		private void migrateToCloserGroup(List<NeonTetra> nearbyFish, int maxSize) {
+			if (mob.boidGroupId == null) return;
+
+			Vec3 myGroupCentroid = centroid(mob.getBoidGroupMembers());
+
+			for (NeonTetra fish : nearbyFish) {
+				if (fish.boidGroupId == null) continue;
+				if (fish.boidGroupId.equals(mob.boidGroupId)) continue;
+				if (fish.boidRejoinCooldown > 0) continue;
+
+				List<NeonTetra> otherGroupMembers = BOID_GROUPS.get(fish.boidGroupId);
+				List<NeonTetra> myGroupMembers = mob.getBoidGroupMembers();
+				if (otherGroupMembers == null) continue;
+				if (myGroupMembers.size() >= maxSize) continue;
+				if (otherGroupMembers.size() <= 1) continue;
+
+				Vec3 otherGroupCentroid = centroid(otherGroupMembers);
+				double distToOtherGroup = fish.position().distanceToSqr(otherGroupCentroid);
+				double distToMyGroup    = fish.position().distanceToSqr(myGroupCentroid);
+
+				if (distToMyGroup < distToOtherGroup * 0.75) {
+					fish.joinBoidGroup(mob.boidGroupId);
+					return;
+				}
+			}
+		}
+
+		private Vec3 centroid(List<NeonTetra> fish) {
+			if (fish.isEmpty()) return mob.position();
+			Vec3 sum = Vec3.ZERO;
+			for (NeonTetra f : fish) {
+				sum = sum.add(f.position());
+			}
+			return sum.scale(1.0 / fish.size());
 		}
 
 		public Vec3 random() {
 			var velocity = mob.getDeltaMovement();
-
 			if (Mth.abs((float) velocity.x) < 0.1 && Mth.abs((float) velocity.z) < 0.1)
 				return new Vec3(randomSign() * 0.2, 0, randomSign() * 0.2);
-
 			return Vec3.ZERO;
 		}
 
 		public int randomSign() {
-			var isNegative = mob.getRandom().nextBoolean();
-
-			if (isNegative) {
-				return -1;
-			}
-
-			return 1;
+			return mob.getRandom().nextBoolean() ? -1 : 1;
 		}
 
 		public Vec3 separation() {
 			var c = Vec3.ZERO;
-
-			for (Mob nearbyMob : nearbyMobs) {
-				if ((nearbyMob.position().subtract(mob.position()).length()) < separationRange) {
+			for (NeonTetra nearbyMob : groupMates) {
+				if (nearbyMob.position().subtract(mob.position()).length() < separationRange) {
 					c = c.subtract(nearbyMob.position().subtract(mob.position()));
 				}
 			}
-
 			return c.scale(separationInfluence);
 		}
 
 		public Vec3 alignment() {
+			if (groupMates.isEmpty()) return Vec3.ZERO;
 			var c = Vec3.ZERO;
-
-			for (Mob nearbyMob : nearbyMobs) {
+			for (NeonTetra nearbyMob : groupMates) {
 				c = c.add(nearbyMob.getDeltaMovement());
 			}
-
-			c = c.scale(1f / nearbyMobs.size());
+			c = c.scale(1f / groupMates.size());
 			c = c.subtract(mob.getDeltaMovement());
 			return c.scale(alignmentInfluence);
 		}
 
 		public Vec3 cohesion() {
+			if (groupMates.isEmpty()) return Vec3.ZERO;
 			var c = Vec3.ZERO;
-
-			for (Mob nearbyMob : nearbyMobs) {
+			for (NeonTetra nearbyMob : groupMates) {
 				c = c.add(nearbyMob.position());
 			}
-
-			c = c.scale(1f / nearbyMobs.size());
+			c = c.scale(1f / groupMates.size());
 			c = c.subtract(mob.position());
 			return c.scale(cohesionInfluence);
+		}
+
+		public static List<? extends Mob> getNearbyEntitiesOfSameClass(Mob mob) {
+			Predicate<Mob> predicate = (_mob) -> true;
+			return mob.level().getEntitiesOfClass(mob.getClass(), mob.getBoundingBox().inflate(4.0, 4.0, 4.0), predicate);
 		}
 	}
 
@@ -245,11 +478,11 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 			var blockBelow = mob.level().getBlockState(blockPos.below(1));
 			var amount = amount();
 
-			if(blockAbove.getFluidState().isEmpty()) {
+			if (blockAbove.getFluidState().isEmpty()) {
 				mob.addDeltaMovement(new Vec3(0, -amount, 0));
 			}
 
-			if(blockBelow.getFluidState().isEmpty()) {
+			if (blockBelow.getFluidState().isEmpty()) {
 				mob.addDeltaMovement(new Vec3(0, amount, 0));
 			}
 		}
@@ -257,11 +490,9 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 		float amount() {
 			var amount = 0.1f;
 			var dY = Mth.abs((float) mob.getDeltaMovement().y);
-
 			if (dY > amount) {
 				amount = dY;
 			}
-
 			return amount;
 		}
 	}
@@ -293,8 +524,7 @@ public class NeonTetra extends AbstractIchthyologySchoolingFish {
 				velocity = velocity.normalize().scale(maxSpeed);
 
 			mob.setDeltaMovement(velocity);
-			mob.lookAt(EntityAnchorArgument.Anchor.EYES, mob.position().add(velocity.scale(3))); // Scale by 3 just to be sure it is roughly the right direction
+			mob.lookAt(EntityAnchorArgument.Anchor.EYES, mob.position().add(velocity.scale(3)));
 		}
 	}
-
 }

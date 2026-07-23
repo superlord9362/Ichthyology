@@ -1,9 +1,12 @@
 {
   "values": [
     "minecraft:salmon",
-    "minecraft:pufferfish",
     "ichthyology:carp",
     "ichthyology:perch",
-    "ichthyology:flowerhorn"
+    "ichthyology:flowerhorn",
+    "ichthyology:catfish_baby",
+    "ichthyology:gar_baby",
+    "ichthyology:sturgeon_baby",
+    "minecraft:cod"
   ]
 }

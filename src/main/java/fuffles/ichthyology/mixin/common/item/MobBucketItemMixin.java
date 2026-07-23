@@ -6,24 +6,19 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.function.Supplier;
 
 @Mixin(MobBucketItem.class)
 public class MobBucketItemMixin extends BucketItem implements FishTyped
 {
-    @Final
-    @Shadow(remap = false)
-    private Supplier<? extends EntityType<?>> entityTypeSupplier;
-
     @Deprecated
     private MobBucketItemMixin() { super((Fluid)null, null); }
 
@@ -40,6 +35,23 @@ public class MobBucketItemMixin extends BucketItem implements FishTyped
     @Override
     public EntityType<?> getFishTypedEntityType()
     {
-        return this.entityTypeSupplier.get();
+        for (Class<?> cls = this.getClass(); cls != null; cls = cls.getSuperclass())
+        {
+            for (Field field : cls.getDeclaredFields())
+            {
+                if (Supplier.class.isAssignableFrom(field.getType()))
+                {
+                    try
+                    {
+                        field.setAccessible(true);
+                        Object value = field.get(this);
+                        if (value instanceof Supplier<?> supplier && supplier.get() instanceof EntityType<?> entityType)
+                            return entityType;
+                    }
+                    catch (IllegalAccessException ignored) { }
+                }
+            }
+        }
+        return null;
     }
 }

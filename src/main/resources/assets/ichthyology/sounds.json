@@ -64,9 +64,9 @@
 	},
 	"entity.perch.eat": {
 	    "sounds": [
-	      "random/eat1",
-	      "random/eat2",
-	      "random/eat3"
+	      "mob/dolphin/eat1",
+	      "mob/dolphin/eat2",
+	      "mob/dolphin/eat3"
 	    ],
     	"subtitle": "subtitles.entity.ichthyology.perch.eat"
   	},
@@ -283,6 +283,12 @@
 		],
 		"subtitle": "subtitles.entity.ichthyology.carp.hurt"
 	},
+	"entity.carp.convert": {
+		"sounds": [
+			{ "name": "mob/zombie/remedy", "volume": 0.5 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.carp.convert"
+	},
 	"entity.discus.death": {
 		"sounds": [
 			"entity/fish/hurt1",
@@ -337,6 +343,15 @@
 		],
 		"subtitle": "subtitles.entity.ichthyology.pleco.hurt"
 	},
+	"entity.pleco.eat": {
+		"sounds": [
+			"mob/frog/eat1",
+			"mob/frog/eat2",
+			"mob/frog/eat3",
+			"mob/frog/eat4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.pleco.eat"
+	},
 	"entity.archerfish.death": {
 		"sounds": [
 			"entity/fish/hurt1",
@@ -363,5 +378,313 @@
 			"entity/fish/hurt4"
 		],
 		"subtitle": "subtitles.entity.ichthyology.archerfish.hurt"
-	}
+	},
+	"entity.crayfish.death": {
+		"sounds": [
+		],
+		"subtitle": "subtitles.entity.ichthyology.crayfish.death"
+	},
+	"entity.crayfish.hurt": {
+		"sounds": [
+		],
+		"subtitle": "subtitles.entity.ichthyology.crayfish.hurt"
+	},
+	"entity.fiddler_crab.death": {
+		"sounds": [
+		],
+		"subtitle": "subtitles.entity.ichthyology.fiddler_crab.death"
+	},
+	"entity.fiddler_crab.hurt": {
+		"sounds": [
+		],
+		"subtitle": "subtitles.entity.ichthyology.fiddler_crab.hurt"
+	},
+	"entity.flowerhorn.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.flowerhorn.death"
+	},
+	"entity.flowerhorn.flop": {
+		"sounds": [
+			{ "name": "entity/fish/flop1", "volume": 0.3 },
+			{ "name": "entity/fish/flop2", "volume": 0.3 },
+			{ "name": "entity/fish/flop3", "volume": 0.3 },
+			{ "name": "entity/fish/flop4", "volume": 0.3 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.flowerhorn.flop"
+	},
+	"entity.flowerhorn.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.flowerhorn.hurt"
+	},
+	"entity.olm.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.olm.death"
+	},
+	"entity.olm.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.olm.hurt"
+	},
+	"entity.mudskipper.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.mudskipper.death"
+	},
+	"entity.mudskipper.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.mudskipper.hurt"
+	},
+	"entity.catfish.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.catfish.death"
+	},
+	"entity.catfish.flop": {
+		"sounds": [
+			{ "name": "entity/fish/flop1", "volume": 0.3 },
+			{ "name": "entity/fish/flop2", "volume": 0.3 },
+			{ "name": "entity/fish/flop3", "volume": 0.3 },
+			{ "name": "entity/fish/flop4", "volume": 0.3 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.catfish.flop"
+	},
+	"entity.catfish.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.catfish.hurt"
+	},
+	"entity.catfish.eat": {
+		"sounds": [
+			"mob/frog/eat1",
+			"mob/frog/eat2",
+			"mob/frog/eat3",
+			"mob/frog/eat4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.catfish.eat"
+	},
+	"entity.peacock_bass.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.peacock_bass.death"
+	},
+	"entity.peacock_bass.flop": {
+		"sounds": [
+			{ "name": "entity/fish/flop1", "volume": 0.3 },
+			{ "name": "entity/fish/flop2", "volume": 0.3 },
+			{ "name": "entity/fish/flop3", "volume": 0.3 },
+			{ "name": "entity/fish/flop4", "volume": 0.3 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.peacock_bass.flop"
+	},
+	"entity.peacock_bass.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.peacock_bass.hurt"
+	},
+	"entity.peacock_bass.eat": {
+		"sounds": [
+			"mob/frog/eat1",
+			"mob/frog/eat2",
+			"mob/frog/eat3",
+			"mob/frog/eat4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.peacock_bass.eat"
+	},
+	"entity.gar.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.gar.death"
+	},
+	"entity.gar.flop": {
+		"sounds": [
+			{ "name": "entity/fish/flop1", "volume": 0.3 },
+			{ "name": "entity/fish/flop2", "volume": 0.3 },
+			{ "name": "entity/fish/flop3", "volume": 0.3 },
+			{ "name": "entity/fish/flop4", "volume": 0.3 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.gar.flop"
+	},
+	"entity.gar.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.gar.hurt"
+	},
+	"entity.gar.eat": {
+		"sounds": [
+			"mob/frog/eat1",
+			"mob/frog/eat2",
+			"mob/frog/eat3",
+			"mob/frog/eat4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.gar.eat"
+	},
+	"entity.sturgeon.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.sturgeon.death"
+	},
+	"entity.sturgeon.flop": {
+		"sounds": [
+			{ "name": "entity/fish/flop1", "volume": 0.3 },
+			{ "name": "entity/fish/flop2", "volume": 0.3 },
+			{ "name": "entity/fish/flop3", "volume": 0.3 },
+			{ "name": "entity/fish/flop4", "volume": 0.3 }
+		],
+		"subtitle": "subtitles.entity.ichthyology.sturgeon.flop"
+	},
+	"entity.sturgeon.hurt": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.sturgeon.hurt"
+	},
+	"entity.sturgeon.eat": {
+		"sounds": [
+			"mob/frog/eat1",
+			"mob/frog/eat2",
+			"mob/frog/eat3",
+			"mob/frog/eat4"
+		],
+		"subtitle": "subtitles.entity.ichthyology.sturgeon.eat"
+	},
+	"entity.antarctic_silverfish.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+	    ],
+		"subtitle": "subtitles.entity.ichthyology.antarctic_silverfish.death"
+	},
+	"entity.antarctic_silverfish.flop": {
+    	"sounds": [
+      		{ "name": "entity/fish/flop1", "volume": 0.3 },
+      		{ "name": "entity/fish/flop2", "volume": 0.3 },
+      		{ "name": "entity/fish/flop3", "volume": 0.3 },
+      		{ "name": "entity/fish/flop4", "volume": 0.3 }
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.antarctic_silverfish.flop"
+  	},
+  	"entity.antarctic_silverfish.hurt": {
+    	"sounds": [
+      		"entity/fish/hurt1",
+      		"entity/fish/hurt2",
+      		"entity/fish/hurt3",
+      		"entity/fish/hurt4"
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.antarctic_silverfish.hurt"
+  	},
+	"entity.lanternfish.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+	    ],
+		"subtitle": "subtitles.entity.ichthyology.lanternfish.death"
+	},
+	"entity.lanternfish.flop": {
+    	"sounds": [
+      		{ "name": "entity/fish/flop1", "volume": 0.3 },
+      		{ "name": "entity/fish/flop2", "volume": 0.3 },
+      		{ "name": "entity/fish/flop3", "volume": 0.3 },
+      		{ "name": "entity/fish/flop4", "volume": 0.3 }
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.lanternfish.flop"
+  	},
+  	"entity.lanternfish.hurt": {
+    	"sounds": [
+      		"entity/fish/hurt1",
+      		"entity/fish/hurt2",
+      		"entity/fish/hurt3",
+      		"entity/fish/hurt4"
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.lanternfish.hurt"
+  	},
+	"entity.toothfish.death": {
+		"sounds": [
+			"entity/fish/hurt1",
+			"entity/fish/hurt2",
+			"entity/fish/hurt3",
+			"entity/fish/hurt4"
+	    ],
+		"subtitle": "subtitles.entity.ichthyology.toothfish.death"
+	},
+	"entity.toothfish.flop": {
+    	"sounds": [
+      		{ "name": "entity/fish/flop1", "volume": 0.3 },
+      		{ "name": "entity/fish/flop2", "volume": 0.3 },
+      		{ "name": "entity/fish/flop3", "volume": 0.3 },
+      		{ "name": "entity/fish/flop4", "volume": 0.3 }
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.toothfish.flop"
+  	},
+  	"entity.toothfish.hurt": {
+    	"sounds": [
+      		"entity/fish/hurt1",
+      		"entity/fish/hurt2",
+      		"entity/fish/hurt3",
+      		"entity/fish/hurt4"
+    	],
+    	"subtitle": "subtitles.entity.ichthyology.toothfish.hurt"
+  	}
 }

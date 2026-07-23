@@ -3,7 +3,6 @@ package fuffles.ichthyology.client.entity.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import fuffles.ichthyology.common.entity.GarBaby;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,9 +12,10 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 
 @SuppressWarnings("unused")
-public class GarBabyModel extends EntityModel<GarBaby> {
+public class GarBabyModel<T extends Entity> extends EntityModel<T> {
 	private final ModelPart Body_1;
 	private final ModelPart Body_2;
 	private final ModelPart Tail;
@@ -58,11 +58,8 @@ public class GarBabyModel extends EntityModel<GarBaby> {
 	}
 
 	@Override
-	public void setupAnim(GarBaby entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+	public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		float f = 0F;
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Body_1.zRot = f;
 		this.Body_1.xRot = headPitch * Mth.DEG_TO_RAD;
 		this.Body_1.yRot = (netHeadYaw * Mth.DEG_TO_RAD) + (-0.05F * Mth.sin(0.15F * ageInTicks));

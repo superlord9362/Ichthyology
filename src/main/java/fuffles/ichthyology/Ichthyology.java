@@ -4,22 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import fuffles.ichthyology.common.blocks.FishRoeBlock;
-import fuffles.ichthyology.common.entity.*;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
 import fuffles.ichthyology.client.IchthyologyClient;
+import fuffles.ichthyology.common.entity.*;
 import fuffles.ichthyology.common.item.FishTyped;
 import fuffles.ichthyology.data.IchthyologyData;
-import fuffles.ichthyology.init.ModCreativeTabs;
-import fuffles.ichthyology.init.ModEntityDataSerializers;
-import fuffles.ichthyology.init.ModEntityTypes;
-import fuffles.ichthyology.init.ModPotions;
-import fuffles.ichthyology.init.RegistryRelay;
+import fuffles.ichthyology.init.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
@@ -29,10 +22,13 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.registries.RegisterEvent;
 
@@ -47,10 +43,10 @@ public class Ichthyology {
 	{
 		return new ResourceLocation(ID, path);
 	}
-
-	public Ichthyology(IEventBus modBus)
-	{
-		this.registerEvents(modBus, MinecraftForge.EVENT_BUS);
+	
+	public Ichthyology() {
+		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		this.registerEvents(bus, MinecraftForge.EVENT_BUS);
 	}
 
 	private void registerEvents(IEventBus modBus, IEventBus forgeBus)
@@ -61,6 +57,8 @@ public class Ichthyology {
 
 		ModCreativeTabs.REGISTER.register(modBus);
 		ModPotions.POTIONS.register(modBus);
+		ModBlockEntityTypes.REGISTER.register(modBus);
+		ModFeatures.REGISTER.register(modBus);
 		modBus.addListener((RegisterEvent event) -> RegistryRelay.registerAll(event));
 
 		modBus.addListener(IchthyologyData::onGatherData);
@@ -101,15 +99,16 @@ public class Ichthyology {
 		event.register(ModEntityTypes.MUDSKIPPER, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mudskipper::checkMudskipperSpawnRules, op);
 		event.register(ModEntityTypes.CRAYFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Crayfish::checkCrayfishSpawnRules, op);
 		event.register(ModEntityTypes.CATFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Catfish::checkSurfaceAgeableFishSpawnRules, op);
-		event.register(ModEntityTypes.PEACOCK_BASS, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PeacockBass::checkSurfaceWaterAnimalSpawnRules, op);
-		event.register(ModEntityTypes.PEACOCK_BASS_BABY, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
-		event.register(ModEntityTypes.GAR, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Gar::checkSurfaceWaterAnimalSpawnRules, op);
-		event.register(ModEntityTypes.GAR_BABY, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.PEACOCK_BASS, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PeacockBass::checkSurfaceAgeableFishSpawnRules, op);
+		event.register(ModEntityTypes.GAR, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Gar::checkSurfaceAgeableFishSpawnRules, op);
 		event.register(ModEntityTypes.FIDDLER_CRAB, SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules, op);
-		event.register(ModEntityTypes.STURGEON, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sturgeon::checkSurfaceWaterAnimalSpawnRules, op);
-		event.register(ModEntityTypes.STURGEON_BABY, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.STURGEON, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sturgeon::checkSurfaceAgeableFishSpawnRules, op);
 		event.register(ModEntityTypes.OLM, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Olm::checkOlmSpawnRules, op);
 		event.register(ModEntityTypes.FLOWERHORN, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.ANTARCTIC_SILVERFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.LANTERNFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.ANTARCTIC_JELLYFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules, op);
+		event.register(ModEntityTypes.TOOTHFISH, SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Toothfish::checkSurfaceAgeableFishSpawnRules, op);
 	}
 	
 	private void registerEntityAttributes(EntityAttributeCreationEvent event) {
@@ -129,14 +128,15 @@ public class Ichthyology {
 		event.put(ModEntityTypes.CRAYFISH, Crayfish.createAttributes().build());
 		event.put(ModEntityTypes.CATFISH, Catfish.createAttributes().build());
 		event.put(ModEntityTypes.PEACOCK_BASS, PeacockBass.createAttributes().build());
-		event.put(ModEntityTypes.PEACOCK_BASS_BABY, PeacockBassBaby.createAttributes().build());
 		event.put(ModEntityTypes.GAR, Gar.createAttributes().build());
-		event.put(ModEntityTypes.GAR_BABY, GarBaby.createAttributes().build());
 		event.put(ModEntityTypes.FIDDLER_CRAB, FiddlerCrab.createAttributes().build());
 		event.put(ModEntityTypes.STURGEON, Sturgeon.createAttributes().build());
-		event.put(ModEntityTypes.STURGEON_BABY, SturgeonBaby.createAttributes().build());
 		event.put(ModEntityTypes.OLM, Olm.createAttributes().build());
 		event.put(ModEntityTypes.FLOWERHORN, Flowerhorn.createAttributes().build());
+		event.put(ModEntityTypes.ANTARCTIC_SILVERFISH, AntarcticSilverfish.createAttributes().build());
+		event.put(ModEntityTypes.LANTERNFISH, Lanternfish.createAttributes().build());
+		event.put(ModEntityTypes.ANTARCTIC_JELLYFISH, AntarcticJellyfish.createAttributes().build());
+		event.put(ModEntityTypes.TOOTHFISH, Toothfish.createAttributes().build());
 	}
 	
 	private void registerClient(FMLClientSetupEvent event) {

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"": [
+			{ "model": "ichthyology:block/boreal_horny_sponge" },
+			{ "model": "ichthyology:block/boreal_horny_sponge", "y": 90 },
+			{ "model": "ichthyology:block/boreal_horny_sponge", "y": 180 },
+			{ "model": "ichthyology:block/boreal_horny_sponge", "y": 270 }
+		]
+	}
+}

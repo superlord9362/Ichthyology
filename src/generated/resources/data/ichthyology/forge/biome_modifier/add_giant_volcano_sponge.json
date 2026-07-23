@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:deep_frozen_ocean",
+    "minecraft:frozen_ocean"
+  ],
+  "features": "ichthyology:placed_giant_volcano_sponge",
+  "step": "vegetal_decoration"
+}

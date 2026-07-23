@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:deep_ocean",
+  "spawners": {
+    "type": "ichthyology:lanternfish",
+    "maxCount": 12,
+    "minCount": 6,
+    "weight": 10
+  }
+}

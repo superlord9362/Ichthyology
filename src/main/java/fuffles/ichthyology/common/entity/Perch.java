@@ -27,7 +27,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
@@ -65,7 +64,7 @@ public class Perch extends AbstractIchthyologyFish implements AdvancedNearestIte
 	private static final EntityDataAccessor<Boolean> HUNGRY = SynchedEntityData.defineId(Perch.class,
 			EntityDataSerializers.BOOLEAN);
 	public static final String TAG_VARIANT = "Variant";
-	int hungerTick = 2400;
+	int hungerTick = 1200;
 	int activeEatTime = 400;
 	static final Predicate<ItemEntity> ALLOWED_ITEMS = (p_289438_) -> {
 		return !p_289438_.hasPickUpDelay() && p_289438_.isAlive();
@@ -75,7 +74,7 @@ public class Perch extends AbstractIchthyologyFish implements AdvancedNearestIte
 		super(entityType, level);
 		this.setCanPickUpLoot(true);
 	}
-
+	
 	protected void registerGoals() {
 		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 10));
 		this.goalSelector.addGoal(0, new PerchEatEggsGoal(1, 10, 10));
@@ -169,17 +168,23 @@ public class Perch extends AbstractIchthyologyFish implements AdvancedNearestIte
 
 	public void aiStep() {
 		super.aiStep();
+		if (!this.isInWater() && this.onGround() && this.verticalCollision) {
+			this.setDeltaMovement(this.getDeltaMovement().add((double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F), (double)0.4F, (double)((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F)));
+			this.setOnGround(false);
+			this.hasImpulse = true;
+			this.playSound(this.getFlopSound(), this.getSoundVolume(), this.getVoicePitch());
+		}
 		if (hungerTick != 0 && !this.isHungry()) {
 			hungerTick--;
 		}
 		if (hungerTick == 0) {
 			this.setHungry(true);
-			hungerTick = 2400;
+			hungerTick = 1200;
 		}
 		if (this.hasItemInSlot(EquipmentSlot.MAINHAND)) {
 			activeEatTime--;
 			if (activeEatTime % 50 == 0) {
-				this.playSound(SoundEvents.DOLPHIN_EAT);
+				this.playSound(ModSoundEvents.PERCH_EAT); //Dolphin Eat base
 				this.level().broadcastEntityEvent(this, (byte)45);
 			}
 			if (activeEatTime == 0) {
@@ -409,7 +414,7 @@ public class Perch extends AbstractIchthyologyFish implements AdvancedNearestIte
 
 		protected void onReachedTarget() {
 			if (net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(Perch.this.level(), Perch.this)) {
-				Perch.this.playSound(SoundEvents.DOLPHIN_EAT, 1.0F, 1.0F);
+				Perch.this.playSound(ModSoundEvents.PERCH_EAT, 1.0F, 1.0F);
 				ItemStack itemstack = Perch.this.getItemBySlot(EquipmentSlot.MAINHAND);
 				if (itemstack.isEmpty()) {
 					Perch.this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Perch.this.level().getBlockState(this.blockPos).getBlock().asItem()));

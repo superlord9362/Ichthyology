@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import fuffles.ichthyology.Ichthyology;
 import fuffles.ichthyology.init.ModEntityDataSerializers;
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,6 +30,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -265,6 +267,18 @@ public class Crayfish extends WaterAnimal implements Bucketable {
 	@Override
 	public SoundEvent getPickupSound() {
 		return SoundEvents.BUCKET_FILL_FISH;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.CRAYFISH_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.CRAYFISH_HURT;
 	}
 
 	public InteractionResult mobInteract(Player pPlayer, InteractionHand pHand) {

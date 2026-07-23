@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:frozen_ocean",
+  "features": "ichthyology:placed_common_antarctic_sea_urchin",
+  "step": "vegetal_decoration"
+}

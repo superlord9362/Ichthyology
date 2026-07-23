@@ -46,6 +46,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class Mudskipper extends Animal implements Bucketable {
@@ -62,7 +63,7 @@ public class Mudskipper extends Animal implements Bucketable {
 		this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.02F, 0.3F, false);
 		this.lookControl = new SmoothSwimmingLookControl(this, 20);
 		this.setMaxUpStep(1.0F);
-		this.fightCooldownTicks = 4800;
+		this.fightCooldownTicks = 3600;
 	}
 
 	protected void registerGoals() {
@@ -231,6 +232,10 @@ public class Mudskipper extends Animal implements Bucketable {
 		return ModSoundEvents.MUDSKIPPER_HURT;
 	}
 
+	protected void playStepSound(BlockPos pPos, BlockState pBlock) {
+		this.playSound(SoundEvents.MUD_STEP, 0.15F, 1.0F);
+	}
+
 	@SuppressWarnings("deprecation")
 	@Override
 	public void saveToBucketTag(ItemStack pStack) {
@@ -264,7 +269,7 @@ public class Mudskipper extends Animal implements Bucketable {
 				}
 			}
 		}
-		if (this.tickCount % 4800 == 0 && !this.isInWater()) {
+		if (this.tickCount % 2400 == 0 && !this.isInWater()) {
 			if (level().getBlockState(this.blockPosition().below()).getBlock() == Blocks.CLAY || level().getBlockState(this.blockPosition()).getBlock() == Blocks.MUD) {
 				this.setRolling(true);
 			}
@@ -326,7 +331,7 @@ public class Mudskipper extends Animal implements Bucketable {
 		public void tick() {
 			super.tick();
 			mudskipper.moveControl.setWantedPosition(mudskipper.getX(), mudskipper.getY(), mudskipper.getZ(), 0);
-			if (mudskipper.tickCount % 400 == 0) {
+			if (mudskipper.tickCount % 100 == 0) {
 				mudskipper.setFightCooldownTicks(3600);
 				mudskipper.setFighting(false);
 				stop();
@@ -336,7 +341,7 @@ public class Mudskipper extends Animal implements Bucketable {
 		public boolean canContinueToUse() {
 			return mudskipper.isFighting();
 		}
-		
+
 		public void stop() {
 			super.stop();
 			mudskipper.setFightCooldownTicks(3600);

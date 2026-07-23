@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "position=0": { "model": "ichthyology:block/giant_volcano_sponge" },
+    "position=1": { "model": "ichthyology:block/giant_volcano_sponge_tube" }
+  }
+}

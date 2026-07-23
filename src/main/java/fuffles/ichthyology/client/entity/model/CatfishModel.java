@@ -103,12 +103,7 @@ public class CatfishModel<T extends Entity> extends EntityModel<T> {
 
 	@Override
 	public void setupAnim(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		float f = 0F;
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Belly.x = 1.75F * Mth.sin(0.05F * ageInTicks);
-		this.Belly.zRot = f;
 		this.Belly.xRot = headPitch * Mth.DEG_TO_RAD;
 		this.Belly.yRot = (netHeadYaw * Mth.DEG_TO_RAD) + (0.1F * Mth.sin(0.05F * ageInTicks));
 		this.Pectoral_f.yRot = -0.65F * Mth.sin(0.025F * ageInTicks) - 0.9346F;

@@ -1,0 +1,8 @@
+{
+  "type": "ichthyology:anemones",
+  "config": {
+    "state": {
+      "Name": "ichthyology:antarctic_anemone"
+    }
+  }
+}

@@ -41,6 +41,7 @@ public class ModRecipeProvider extends RecipeProvider
         cookedFood(writer, ModItems.CATFISH_BABY, ModItems.COOKED_CATFISH_BABY);
         cookedFood(writer, ModItems.PEACOCK_BASS_FILET, ModItems.COOKED_PEACOCK_BASS_FILET);
         cookedFood(writer, ModItems.GAR, ModItems.COOKED_GAR);
+        cookedFood(writer, ModItems.TOOTHFISH_FILLET, ModItems.COOKED_TOOTHFISH_FILLET);
         cookedFood(writer, ModItems.GROUND_FISH, ModItems.FISH_STICKS);
         mono2x2(writer, ModItems.Tags.TUBE_CORAL_FRONDS, Items.TUBE_CORAL_BLOCK, RecipeCategory.BUILDING_BLOCKS);
         mono2x2(writer, ModItems.Tags.BRAIN_CORAL_FRONDS, Items.BRAIN_CORAL_BLOCK, RecipeCategory.BUILDING_BLOCKS);
@@ -50,8 +51,6 @@ public class ModRecipeProvider extends RecipeProvider
         shapelessTag(writer, ModItems.Tags.SMALL_RAW_FISH, ModItems.GROUND_FISH, 1, RecipeCategory.FOOD);
         shapelessTag(writer, ModItems.Tags.MEDIUM_RAW_FISH, ModItems.GROUND_FISH, 2, RecipeCategory.FOOD);
         shapelessTag(writer, ModItems.Tags.LARGE_RAW_FISH, ModItems.GROUND_FISH, 3, RecipeCategory.FOOD);
-        shapelessItem(writer, ModItems.PEACOCK_BASS_BABY, ModItems.PEACOCK_BASS_FILET, 1, RecipeCategory.FOOD);
-        shapelessItem(writer, ModItems.GAR_BABY, ModItems.GAR, 1, RecipeCategory.FOOD);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.OLMLETTE).requires(Tags.Items.MUSHROOMS).requires(Tags.Items.MUSHROOMS).requires(ModItems.OLM_EGGS).unlockedBy("has_olmlette", has(ModItems.OLMLETTE)).unlockedBy("has_olmspawn", has(ModItems.OLM_EGGS)).unlockedBy("has_brown_mushroom", has(Blocks.BROWN_MUSHROOM)).unlockedBy("has_red_mushroom", has(Blocks.RED_MUSHROOM)).save(writer, Ichthyology.id(getItemName(ModItems.OLMLETTE)));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.CAVIAR).requires(ModItems.STURGEON_ROE).requires(ModItems.STURGEON_ROE).requires(Items.BREAD).unlockedBy("has_caviar", has(ModItems.CAVIAR)).unlockedBy("has_sturgeon_roe", has(ModItems.STURGEON_ROE)).unlockedBy("has_bread", has(Items.BREAD)).save(writer, Ichthyology.id(getItemName(ModItems.CAVIAR)));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CHUM_BUCKET).requires(Items.BUCKET).requires(Items.BREAD).requires(Items.ROTTEN_FLESH).requires(ModItems.GROUND_FISH).unlockedBy("has_bucket", has(Items.BUCKET)).unlockedBy("has_ground_fish", has(ModItems.GROUND_FISH)).save(writer, Ichthyology.id(getItemName(ModItems.CHUM_BUCKET)));
@@ -74,7 +73,8 @@ public class ModRecipeProvider extends RecipeProvider
     	ShapelessRecipeBuilder.shapeless(category, result, count).requires(tag).unlockedBy("has_" + tag.location().getPath(), has(tag)).save(writer, Ichthyology.id(getItemName(result) + "_from_" + tag.location().getPath()));;
     }
     
-    private static void shapelessItem(Consumer<FinishedRecipe> writer, Item item, Item result, int count, RecipeCategory category) {
+    @SuppressWarnings("unused")
+	private static void shapelessItem(Consumer<FinishedRecipe> writer, Item item, Item result, int count, RecipeCategory category) {
         Ingredient ingredient = Ingredient.of(item);
     	ShapelessRecipeBuilder.shapeless(category, result, count).requires(ingredient).unlockedBy(getHasName(item), has(item)).save(writer, Ichthyology.id(getItemName(result)));
     }

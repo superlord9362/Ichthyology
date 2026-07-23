@@ -2,6 +2,7 @@ package fuffles.ichthyology.client.entity.renderer;
 
 import fuffles.ichthyology.client.ClientEvents;
 import fuffles.ichthyology.client.entity.model.CarpModel;
+import fuffles.ichthyology.client.entity.renderer.layer.CarpEyeShineLayer;
 import fuffles.ichthyology.common.entity.Carp;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -12,13 +13,7 @@ public class CarpRenderer extends AbstractFishRenderer<Carp, EntityModel<Carp>>
 	public CarpRenderer(EntityRendererProvider.Context renderManager)
 	{
 		super(renderManager, new CarpModel(renderManager.bakeLayer(ClientEvents.CARP)), 0.25F);
-	}
-
-	@Override
-	protected float getYRotation(Carp entity, float ageInTicks)
-	{
-//		float f = entity.isInWater() ? 1F : 1.5F;
-		return 0;
+		this.addLayer(new CarpEyeShineLayer(this));
 	}
 
 	public ResourceLocation getTextureLocation(Carp entity)

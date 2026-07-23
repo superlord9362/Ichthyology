@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"": [
+			{ "model": "ichthyology:block/droopy_sea_pen" },
+			{ "model": "ichthyology:block/droopy_sea_pen", "y": 90 },
+			{ "model": "ichthyology:block/droopy_sea_pen", "y": 180 },
+			{ "model": "ichthyology:block/droopy_sea_pen", "y": 270 }
+		]
+	}
+}

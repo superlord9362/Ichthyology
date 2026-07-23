@@ -3,10 +3,16 @@ package fuffles.ichthyology.common.entity;
 import java.util.EnumSet;
 import java.util.List;
 
-import fuffles.ichthyology.common.entity.ai.BreedFishGoal;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import fuffles.ichthyology.common.entity.ai.BreedFishGoalRedux;
 import fuffles.ichthyology.init.ModBlocks;
+import fuffles.ichthyology.init.ModEntityTypes;
 import fuffles.ichthyology.init.ModItems;
+import fuffles.ichthyology.init.ModSoundEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -16,7 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
@@ -24,6 +30,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -34,7 +42,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +57,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
-public class Sturgeon extends AbstractBreedableFish {
+public class Sturgeon extends AbstractAgeableFish {
 	private static final Ingredient FOOD_ITEMS = Ingredient.of(ModItems.GROUND_FISH, ModItems.CRAYFISH);
 	private static final EntityDataAccessor<Boolean> HAS_EGGS = SynchedEntityData.defineId(Sturgeon.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> LAYING_EGGS = SynchedEntityData.defineId(Sturgeon.class, EntityDataSerializers.BOOLEAN);
@@ -62,7 +69,6 @@ public class Sturgeon extends AbstractBreedableFish {
 
 	protected void registerGoals() {
 		super.registerGoals();
-		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 10));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(0, new SturgeonBreedGoal(this, 1));
 		this.goalSelector.addGoal(1, new SturgeonLayEggsGoal(this, 1));
@@ -124,7 +130,7 @@ public class Sturgeon extends AbstractBreedableFish {
 		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 8.0D).add(Attributes.FOLLOW_RANGE, 10).add(Attributes.ATTACK_DAMAGE, 3).add(Attributes.ARMOR, 2);
 	}
 
-	static class SturgeonBreedGoal extends BreedFishGoal {
+	static class SturgeonBreedGoal extends BreedFishGoalRedux<Sturgeon> {
 		private final Sturgeon sturgeon;
 
 		SturgeonBreedGoal(Sturgeon sturgeon, double speedModifier) {
@@ -137,7 +143,7 @@ public class Sturgeon extends AbstractBreedableFish {
 		}
 
 		protected void breed() {
-			ServerPlayer serverPlayer = this.fish.getLoveCause();
+			ServerPlayer serverPlayer = this.ageableFish.getLoveCause();
 			if (serverPlayer == null && this.partner.getLoveCause() != null) {
 				serverPlayer = this.partner.getLoveCause();
 			}
@@ -145,13 +151,13 @@ public class Sturgeon extends AbstractBreedableFish {
 				serverPlayer.awardStat(Stats.ANIMALS_BRED);
 			}
 			this.sturgeon.setHasEggs(true);
-			this.fish.setAge(6000);
+			this.ageableFish.setAge(6000);
 			this.partner.setAge(6000);
-			this.fish.resetLove();
+			this.ageableFish.resetLove();
 			this.partner.resetLove();
-			RandomSource randomSource = this.fish.getRandom();
+			RandomSource randomSource = this.ageableFish.getRandom();
 			if (this.level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-				this.level.addFreshEntity(new ExperienceOrb(this.level, this.fish.getX(), this.fish.getY(), this.fish.getZ(), randomSource.nextInt(7) + 1));
+				this.level.addFreshEntity(new ExperienceOrb(this.level, this.ageableFish.getX(), this.ageableFish.getY(), this.ageableFish.getZ(), randomSource.nextInt(7) + 1));
 			}
 		}
 	} 
@@ -185,9 +191,9 @@ public class Sturgeon extends AbstractBreedableFish {
 					sturgeon.setLayingEggs(true);
 				} else if (sturgeon.layEggsCounter > this.adjustedTickDelay(200)) {
 					Level level = sturgeon.level();
-					level.playSound((Player)null, blockpos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.3F, 0.9F + level.random.nextFloat() * 0.2F);
+					level.playSound((Player)null, blockpos, ModSoundEvents.STURGEON_LAY_EGGS, SoundSource.BLOCKS, 0.3F, 0.9F + level.random.nextFloat() * 0.2F);
 					BlockState blockstate = ModBlocks.STURGEON_ROE.defaultBlockState();
-					level.setBlock(blockPos, blockstate, 3);
+					level.setBlock(blockPos.above(), blockstate, 3);
 					sturgeon.setHasEggs(false);
 					sturgeon.setLayingEggs(false);
 					sturgeon.setInLoveTime(600);
@@ -198,10 +204,9 @@ public class Sturgeon extends AbstractBreedableFish {
 			}
 		}
 
-		@SuppressWarnings("deprecation")
 		protected boolean isValidTarget(LevelReader level, BlockPos pos) {
-			Block block = level.getBlockState(pos).getBlock();
-			return block == Blocks.WATER && level.getBlockState(pos.below()).isSolid();
+			return level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)
+					&& level.getBlockState(pos.above()).getBlock() == Blocks.WATER;
 		}
 	}
 
@@ -287,10 +292,64 @@ public class Sturgeon extends AbstractBreedableFish {
 			return InteractionResult.PASS;
 		} else return super.mobInteract(pPlayer, pHand);
 	}
+	
+	@Override
+	public boolean isBucketable(Player player, InteractionHand hand)
+	{
+		return this.isBaby();
+	}
 
 	@Override
 	public ItemStack getBucketItemStack() {
-		return null;
+		return ModItems.STURGEON_BABY_BUCKET.getDefaultInstance();
+	}
+
+	@Override
+	public boolean hasCustomBabyDrops() {
+		return true;
+	}
+
+	@Override
+	protected SoundEvent getFlopSound() {
+		return ModSoundEvents.STURGEON_FLOP;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound()
+	{
+		return ModSoundEvents.STURGEON_DEATH;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(@NotNull DamageSource pDamageSource)
+	{
+		return ModSoundEvents.STURGEON_HURT;
+	}
+
+	@Override
+	public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
+		return ModEntityTypes.STURGEON.create(serverLevel);
+	}
+	
+	protected void commonSaveToTag(CompoundTag tag, boolean bucketTag)
+	{
+		super.commonSaveToTag(tag, bucketTag);
+		if (!bucketTag) // Only babies are bucketable
+		{
+			tag.putBoolean("HasEggs", this.hasEggs());
+		}
+	}
+	
+	@Override
+	protected void commonLoadFromTag(CompoundTag tag, boolean bucketTag)
+	{
+		super.commonLoadFromTag(tag, bucketTag);
+		if (!bucketTag)
+		{
+			this.setHasEggs(tag.getBoolean("HasEggs"));
+		}
+		if (bucketTag && !tag.contains("Age", CompoundTag.TAG_INT))
+			this.setBaby(true);
 	}
 
 }

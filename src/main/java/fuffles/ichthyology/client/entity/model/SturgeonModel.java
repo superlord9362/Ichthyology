@@ -94,9 +94,6 @@ public class SturgeonModel extends EntityModel<Sturgeon> {
 	@Override
 	public void setupAnim(Sturgeon entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 		float f = 0F + (-0.05F * Mth.sin(0.1F * ageInTicks));
-		if (!entity.isInWater()) {
-			f = 1.5F;
-		}
 		this.Body_1.x = Mth.sin(0.15F * ageInTicks);
 		this.Body_1.zRot = f;
 		this.Body_1.xRot = headPitch * Mth.DEG_TO_RAD;

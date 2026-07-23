@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:deep_frozen_ocean",
+  "features": "ichthyology:placed_lollipop_sponge",
+  "step": "vegetal_decoration"
+}

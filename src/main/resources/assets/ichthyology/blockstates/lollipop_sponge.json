@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"": [
+			{ "model": "ichthyology:block/lollipop_sponge" },
+			{ "model": "ichthyology:block/lollipop_sponge", "y": 90 },
+			{ "model": "ichthyology:block/lollipop_sponge", "y": 180 },
+			{ "model": "ichthyology:block/lollipop_sponge", "y": 270 }
+		]
+	}
+}
